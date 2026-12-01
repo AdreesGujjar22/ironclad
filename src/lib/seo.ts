@@ -16,6 +16,7 @@ export function pageHead({
   type = "website",
   jsonLd = [],
   crumbs,
+  image,
 }: {
   title: string;
   description: string;
@@ -24,8 +25,12 @@ export function pageHead({
   jsonLd?: object[];
   /** Breadcrumb trail after "Home"; adds BreadcrumbList structured data. */
   crumbs?: { name: string; path: string }[];
+  /** Custom social image (absolute URL or site-relative path); defaults to the sitewide OG image. */
+  image?: { url: string; alt?: string };
 }) {
   const url = abs(path);
+  const imageUrl = image ? (image.url.startsWith("/") ? `${SITE_URL}${image.url}` : image.url) : OG_IMAGE;
+  const imageAlt = image ? image.alt || title : OG_IMAGE_ALT;
   const meta: Record<string, string>[] = [
     { title },
     { name: "description", content: description },
@@ -36,15 +41,14 @@ export function pageHead({
     { property: "og:url", content: url },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:locale", content: "en_CA" },
-    { property: "og:image", content: OG_IMAGE },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: OG_IMAGE_ALT },
+    { property: "og:image", content: imageUrl },
+    ...(image ? [] : [{ property: "og:image:width", content: "1200" }, { property: "og:image:height", content: "630" }]),
+    { property: "og:image:alt", content: imageAlt },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: OG_IMAGE },
-    { name: "twitter:image:alt", content: OG_IMAGE_ALT },
+    { name: "twitter:image", content: imageUrl },
+    { name: "twitter:image:alt", content: imageAlt },
   ];
   const ld = [...jsonLd];
   if (crumbs?.length) ld.push(breadcrumbLd(crumbs));

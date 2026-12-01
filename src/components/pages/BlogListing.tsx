@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
-import { BLOG_PAGE_SIZE, blogPageCount, getBlogPosts } from "@/lib/blog";
+import { BLOG_PAGE_SIZE, blogImage, blogPageCount, getBlogPosts } from "@/lib/blog";
 
 export function BlogListing({ page }: { page: number }) {
   const posts = getBlogPosts().slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE);
@@ -32,14 +32,18 @@ export function BlogListing({ page }: { page: number }) {
             </div>
           ) : (
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
+              {posts.map((post) => {
+                const image = blogImage(post);
+                return (
                 <article key={post.slug} className="card-luxe flex h-full flex-col rounded-3xl p-8">
+                  <Link to="/blog/$slug" params={{ slug: post.slug }} tabIndex={-1} className="mb-6 block"><img src={image.src} alt={image.alt} loading="lazy" width={1200} height={630} className="aspect-[1200/630] w-full rounded-2xl object-cover" /></Link>
                   {post.publishedAt && <time dateTime={post.publishedAt} className="font-mono text-xs uppercase tracking-[0.15em] text-primary-glow">{formatBlogDate(post.publishedAt)}</time>}
                   <h3 className="mt-5 text-xl font-semibold leading-snug"><Link to="/blog/$slug" params={{ slug: post.slug }} className="hover:text-primary-glow">{post.title}</Link></h3>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{post.description}</p>
                   <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary-glow hover:underline">Read article <ArrowUpRight className="h-4 w-4" /></Link>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
           {pages > 1 && (
