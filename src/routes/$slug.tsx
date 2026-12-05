@@ -1,8 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { areas } from "@/lib/site";
-import { faqLd, pageHead, providerLd, serviceLd } from "@/lib/seo";
+import { pageHead, providerLd, serviceLd } from "@/lib/seo";
 import { areaSeo, serviceSeo } from "@/lib/seo-meta";
-import { areaFaqs, serviceFaqs } from "@/lib/seo-content";
 import { areaSlug, areaUrl, resolvePage, retiredAreaSlugs, serviceUrl } from "@/lib/urls";
 import { ServicePage } from "@/components/pages/ServicePage";
 import { AreaPage } from "@/components/pages/AreaPage";
@@ -28,10 +27,10 @@ export const Route = createFileRoute("/$slug")({
       const path = serviceUrl(s.slug);
       return pageHead({
         title: seo?.title ?? `${s.name} Vancouver | Ironclad Commercial Floors`,
-        description: seo?.description ?? s.short,
+        description: seo?.description ?? s.name,
         path,
         crumbs: [{ name: "Services", path: "/services" }, { name: s.name, path }],
-        jsonLd: [serviceLd(s.name, s.short, areas.map((a) => `${a.name}, BC`), path), faqLd(serviceFaqs(s.slug, s.faqs))],
+        jsonLd: [serviceLd(s.name, seo?.description ?? s.name, areas.map((a) => `${a.name}, BC`), path)],
       });
     }
     const a = loaderData.area;
@@ -39,7 +38,7 @@ export const Route = createFileRoute("/$slug")({
     const path = areaUrl(a.slug);
     return pageHead({
       title: seo?.title ?? `Flooring ${a.name} | Ironclad Commercial Floors`,
-      description: seo?.description ?? a.short,
+      description: seo?.description ?? a.name,
       path,
       crumbs: [{ name: "Service Areas", path: "/service-areas" }, { name: a.name, path }],
       jsonLd: [
@@ -52,7 +51,6 @@ export const Route = createFileRoute("/$slug")({
           provider: providerLd,
           areaServed: { "@type": "Place", name: `${a.name}, BC` },
         },
-        ...(areaFaqs(a.slug, a.faqs).length ? [faqLd(areaFaqs(a.slug, a.faqs))] : []),
       ],
     });
   },

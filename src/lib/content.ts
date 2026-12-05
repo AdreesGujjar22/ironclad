@@ -54,8 +54,7 @@ export const pageCopy = {
       {
         "heading": "Why Choose Ironclad Commercial Floors",
         "body": [
-          "Businesses choose Ironclad Commercial Floors for careful work and honest advice.",
-          "Licensed and insured: Our crews carry liability and WorkSafe BC coverage.Flexible scheduling: We offer night, weekend and phased installations.Proper preparation: We test and level the subfloor before installing.Clear pricing: You receive an itemized quote before work begins."
+          "Businesses choose Ironclad Commercial Floors for careful work and honest advice."
         ]
       },
       {
@@ -66,14 +65,7 @@ export const pageCopy = {
       },
       {
         "heading": "Commercial Flooring FAQs",
-        "body": [
-          "Can you install commercial flooring after business hours?",
-          "Yes. We offer night, weekend and phased commercial flooring work to suit your schedule.",
-          "Do you provide free commercial flooring estimates?",
-          "Yes. We visit your site, take measurements, check the subfloor and send you an itemized quote.",
-          "Which commercial flooring is best for my business?",
-          "The best commercial flooring depends on foot traffic, moisture, cleaning needs and budget. We help you compare suitable options."
-        ]
+        "body": []
       },
       {
         "heading": "Get a Free Commercial Flooring Estimate in Vancouver",
@@ -481,3 +473,18 @@ export const areaCopy: Record<string, PageCopy> = {
 
 /** Home page section by position, in document order. */
 export const homeSection = (i: number) => pageCopy.home.sections[i]!;
+
+/** "Why Choose Ironclad Commercial Floors" bullets (home page). */
+export const whyChoose = [
+  { title: "Licensed and insured", text: "Our crews carry liability and WorkSafe BC coverage." },
+  { title: "Flexible scheduling", text: "We offer night, weekend and phased installations." },
+  { title: "Proper preparation", text: "We test and level the subfloor before installing." },
+  { title: "Clear pricing", text: "You receive an itemized quote before work begins." },
+];
+
+/** "Commercial Flooring FAQs" (home page): question/answer pairs from the document. */
+export const homeFaqs: { q: string; a: string }[] = [
+  { q: "Can you install commercial flooring after business hours?", a: "Yes. We offer night, weekend and phased commercial flooring work to suit your schedule." },
+  { q: "Do you provide free commercial flooring estimates?", a: "Yes. We visit your site, take measurements, check the subfloor and send you an itemized quote." },
+  { q: "Which commercial flooring is best for my business?", a: "The best commercial flooring depends on foot traffic, moisture, cleaning needs and budget. We help you compare suitable options." },
+];

@@ -23,7 +23,3 @@ export const areaSeo = (slug: string) => {
   const c = areaCopy[slug];
   return c && meta(c);
 };
-
-/** Keyword-led sentence shown under the H1 of each service page. */
-export const serviceHero = (name: string, short: string) =>
-  `Ironclad Commercial Floors provides ${name.replace(/^Commercial /, "commercial ")} in Vancouver, BC and across Metro Vancouver. ${short}`;

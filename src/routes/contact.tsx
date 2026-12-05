@@ -10,11 +10,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { business, categories, servicesIn } from "@/lib/site";
-import { faqLd, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
 import { pageCopy } from "@/lib/content";
-import { contactFaqs } from "@/lib/seo-content";
-import { FaqBlock } from "@/components/site/FaqBlock";
 import { GmbSection } from "@/components/site/GmbSection";
 import { buildQuoteMailto, contactSchema } from "@/lib/contact";
 
@@ -25,7 +23,6 @@ export const Route = createFileRoute("/contact")({
       title: pageMeta.contact.title,
       description: pageMeta.contact.description,
       path: "/contact",
-      jsonLd: [faqLd(contactFaqs)],
       crumbs: [{ name: "Contact Us", path: "/contact" }],
     }),
   component: Contact,
@@ -35,7 +32,7 @@ const details = [
   { icon: Phone, label: "Call", value: business.phone, href: business.phoneHref },
   { icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
   { icon: MapPin, label: "Visit", value: business.address, href: business.gmb },
-  { icon: Clock, label: "Hours", value: `${business.hours} — ${business.hoursDetail}` },
+  { icon: Clock, label: "Hours", value: business.hours },
 ];
 
 const fieldCls = "h-12 rounded-xl border-black/15 bg-white text-paper-foreground placeholder:text-paper-muted focus-visible:ring-blue-600";
@@ -64,11 +61,10 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
-        title={<>Contact Commercial Flooring Contractors in <span className="text-gradient">Vancouver, BC</span></>}
+        title={pageCopy.contact.h1}
         text={pageCopy.contact.body[0]!}
         image={crewImg}
-        imageAlt="Contact Ironclad Commercial Floors — flooring crew on site in Vancouver, BC"
+        imageAlt={pageCopy.contact.h1}
         crumb={[{ label: "Contact Us" }]}
       />
 
@@ -163,7 +159,6 @@ function Contact() {
         </div>
       </section>
       <GmbSection />
-      <FaqBlock faqs={contactFaqs} title={<>Contact our Vancouver flooring team: <span className="text-gradient">FAQs</span></>} tone="surface" exclude="/contact" />
     </>
   );
 }

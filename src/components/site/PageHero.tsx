@@ -4,14 +4,12 @@ import { Reveal } from "./Reveal";
 
 /** Compact inner-page hero: text on the left, one image on the right. */
 export function PageHero({
-  eyebrow,
   title,
   text,
   image,
   imageAlt,
   crumb,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
   text: string;
   image: string;
@@ -31,7 +29,6 @@ export function PageHero({
               </span>
             ))}
           </nav>
-          <p className="eyebrow mb-3">{eyebrow}</p>
           <h1 className="text-3xl font-bold leading-[1.12] md:text-5xl">{title}</h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{text}</p>
         </Reveal>

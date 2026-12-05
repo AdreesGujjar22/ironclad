@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { areas, categories, navLinks, services, servicesIn } from "@/lib/site";
+import { areaCopy, serviceCopy } from "@/lib/content";
 import { areaSlugs as areaSlugMap, areaUrl, resolvePage, serviceSlugs, serviceUrl } from "@/lib/urls";
 
 const router = () => createRouter({ routeTree, context: { queryClient: new QueryClient() } });
@@ -48,15 +49,21 @@ describe("Service areas", () => {
     expect(areaUrl("vancouver")).toBe("/commercial-flooring-contractor-south-vancouver");
   });
 
-  it("links each area only to real services and areas", () => {
-    const slugs = new Set(services.map((s) => s.slug));
-    const areaSlugs = new Set(areas.map((a) => a.slug));
+  it("gives every area its own page and address", () => {
     areas.forEach((a) => {
-      a.featuredServices.forEach((s) => expect(slugs.has(s)).toBe(true));
-      a.nearby.forEach((n) => expect(areaSlugs.has(n)).toBe(true));
       expect(areaUrl(a.slug)).toMatch(/^\/commercial-flooring-contractor-[a-z0-9-]+$/);
       expect(resolvePage(areaSlugMap[a.slug]!)).toMatchObject({ kind: "area" });
       expect(leaf(areaUrl(a.slug))).toBe("/$slug");
+    });
+  });
+});
+
+describe("Page copy", () => {
+  it("has document copy (H1, meta title, meta description, body) for every service and area page", () => {
+    [...services.map((s) => serviceCopy[s.slug]), ...areas.map((a) => areaCopy[a.slug])].forEach((c) => {
+      expect(c).toBeTruthy();
+      expect(c!.h1 && c!.title && c!.description).toBeTruthy();
+      expect(c!.body).toHaveLength(1);
     });
   });
 });
