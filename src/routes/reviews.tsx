@@ -45,7 +45,7 @@ function ReviewsPage() {
       <PageHero
         eyebrow="Customer Reviews"
         title={<>Commercial Flooring Reviews in <span className="text-gradient">Vancouver, BC</span></>}
-        text="What facility managers, contractors, property managers and business owners say about Ironclad Commercial Floors on Google."
+        text="What shop, restaurant, office and warehouse owners across Metro Vancouver say about Ironclad Commercial Floors on Google."
         image={healthImg}
         imageAlt={altFor(healthImg, "Customer reviews of Ironclad Commercial Floors, Vancouver BC")}
         crumb={[{ label: "Reviews" }]}
@@ -66,7 +66,7 @@ function ReviewsPage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">Verified customer feedback from our Google Business Profile.</p>
+                <p className="text-sm text-muted-foreground">Real customer feedback from our Google Business Profile.</p>
               )}
             </div>
             <div className="flex flex-wrap gap-3">

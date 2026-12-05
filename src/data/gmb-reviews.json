@@ -1,8 +1,106 @@
 [
-  { "name": "Priya Sandhu", "role": "Facilities Manager, Healthcare Group", "rating": 5, "date": "", "source": "site", "text": "They phased the vinyl tile in our clinic overnight so we never closed a single exam room. Corners and cove base are flawless." },
-  { "name": "Tom Lefebvre", "role": "General Contractor, Burnaby", "rating": 5, "date": "", "source": "site", "text": "Ironclad is our go-to flooring sub. Slab moisture was a problem on our last job — they caught it early and solved it before we lost a day." },
-  { "name": "Grace Wong", "role": "Office Lead, Tech Studio", "rating": 5, "date": "", "source": "site", "text": "6,000 sq ft of carpet tile installed over a weekend. Monday morning the team walked into a brand-new, quiet office." },
-  { "name": "Daniel Okafor", "role": "Owner, Restaurant Group", "rating": 5, "date": "", "source": "site", "text": "Our herringbone LVP looks like real walnut and survives a full dinner service every night. Clean crew, clear quote." },
-  { "name": "Melissa Hart", "role": "Property Manager, Strata", "rating": 5, "date": "", "source": "site", "text": "Responsive, on time and tidy. The amenity room and hallways look premium now — residents keep commenting on it." },
-  { "name": "Ravi Bains", "role": "Operations, Distribution Centre", "rating": 5, "date": "", "source": "site", "text": "They handled our office and break-room floors around a 24-hour warehouse schedule without a single disruption." }
+  {
+    "name": "Kingfahd",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Ironclad did a great job with carpet tile installation and vinyl plank installation in our office space. They explained the process very well and answer all our questions. There were lot of floor levelling which they mentioned beforehand. Every step was well documented and organized. Will refer them 100%."
+  },
+  {
+    "name": "Harsh Sandhu",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Ironclad floors installed glue down vinyl in our front showroom area and epoxy floors in the back room of our grocery store in Coquitlam, highly satisfied with the result and great installation turnaround. Got the job done pretty quick at a reasonable price. Highly recommend for industrial and commercial floors."
+  },
+  {
+    "name": "Sultanbir Singh",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Great epoxy flooring company, got our mechanic shop floor redone by them. Great quality, timely installation, professional attitude and great price. Highly recommend ironclad commercial floors."
+  },
+  {
+    "name": "Aran Randhawa",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "We hired ironclad team for epoxy flooring project in our auto shop, they did a great job, communication was professional, left the place spotless and took away all the garbage. We went back and forth with pricing as to see what fits best for our budget but they were very patient. Highly recommend them for commercial epoxy work."
+  },
+  {
+    "name": "Navjot Chopra",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "a week ago",
+    "source": "gmb",
+    "text": "Ironclad floors installed the LVP vinyl for our restaurant in downtown, they did a great job at a reasonable budget. Highly recommend if you don’t want to pay extra to big box flooring showroom middleman’s."
+  },
+  {
+    "name": "Basil Sultan",
+    "rating": 5,
+    "date": "2 months ago",
+    "source": "gmb",
+    "text": "Best epoxy company in Burnaby. They did quality epoxy work on our production floor within a long weekend which was highly needed for our work. Great communication and highly professional"
+  },
+  {
+    "name": "Christopher Sahota",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Great work by ironclad in installing carpet tiles in our office, they were quick and accommodating in working after hours. 5 star from us"
+  },
+  {
+    "name": "Navish Asija",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Great quality by ironclad commercial floors, they did tile work for our vet clinic with quick turnaround and reasonable price. Top notch commercial flooring company of Vancouver."
+  },
+  {
+    "name": "jas Atwal",
+    "rating": 5,
+    "date": "2 months ago",
+    "source": "gmb",
+    "text": "These guys did parkade coating in one of our facility in Coquitlam. They did a solid job within the timeline at a reasonable price . Highly recommend for commercial flooring solutions in metro Vancouver."
+  },
+  {
+    "name": "sep ghoreishi",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "2 months ago",
+    "source": "gmb",
+    "text": "Ironclad floors did an amazing job. They changed the old cracked stained concrete floor to a great epoxy floor finish in my man cave in Burnaby. I had the issue of water pooling in my garage which they were able to fix with grinding. Highly recommmed for garage epoxy floors."
+  },
+  {
+    "name": "Rannveer Choudhary",
+    "role": "Local Guide",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Ironclad floors renovated our basement floors with their epoxy flooring system in our building in delta. It turned out to be great and i am highly satisfied with the result. Great epoxy guys at reasonable price."
+  },
+  {
+    "name": "Pardeep Kailey",
+    "rating": 5,
+    "date": "a month ago",
+    "source": "gmb",
+    "text": "Ironclad floors did a great job for my warehouse space. their service was quick and professional. Got the work done in said timeline. Will work again"
+  },
+  {
+    "name": "anjali khanna",
+    "rating": 5,
+    "date": "2 months ago",
+    "source": "gmb",
+    "text": "Great guys, did an amazing job at my workshop by doing polyaspartic flake epoxy floors. Best epoxy guys in POCO."
+  },
+  {
+    "name": "Abhishek Bansal",
+    "rating": 5,
+    "date": "2 months ago",
+    "source": "gmb",
+    "text": "These guys are one of the good ones in flooring industry, they do reasonable price with quality work. They make sure your project get done in said timeline."
+  }
 ]

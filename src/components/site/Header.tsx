@@ -37,7 +37,7 @@ export function Header() {
       <header className="border-b border-border bg-background/95 backdrop-blur">
         <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-6">
           <Link to="/" className="flex shrink-0 items-center" aria-label={`${business.name} — Home`}>
-            <img src="/ironclad-logo.png" alt={`${business.name} logo`} width={1729} height={370} className="h-10 w-auto [filter:hue-rotate(105deg)] md:h-11" />
+            <img src="/ironclad-logo.webp" alt={`${business.name} logo`} width={360} height={422} className="h-14 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
@@ -152,7 +152,7 @@ export function Header() {
         )}
       >
         <div className="flex items-center justify-between px-6 py-5">
-          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-10 w-auto [filter:hue-rotate(105deg)]" width={1729} height={370} />
+          <img src="/ironclad-logo.webp" alt={`${business.name} logo`} className="h-14 w-auto" width={360} height={422} />
           <button type="button" onClick={close} className="glass flex h-11 w-11 items-center justify-center rounded-full" aria-label="Close menu">
             <X className="h-5 w-5" />
           </button>

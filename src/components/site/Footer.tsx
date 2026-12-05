@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="bg-[oklch(0.25_0.07_258)] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-12 w-auto [filter:brightness(0)_invert(1)]" width={1729} height={370} loading="lazy" decoding="async" />
+          <span className="inline-block rounded-xl bg-white p-2"><img src="/ironclad-logo.webp" alt={`${business.name} logo`} className="h-20 w-auto" width={360} height={422} loading="lazy" decoding="async" /></span>
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><a href={business.phoneHref} className={linkCls}>{business.phone}</a></li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><a href={`mailto:${business.email}`} className={`break-all ${linkCls}`}>{business.email}</a></li>
