@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Clock, Layers, MapPin, ShieldCheck, Star } from "lucide-react";
-import heroImg from "@/assets/commercial-lobby-polished-concrete-floor.webp";
+import heroImg from "@/assets/office-luxury-vinyl-plank-flooring.webp";
 import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
 import skylineImg from "@/assets/vancouver-skyline-bc.webp";
 import healthImg from "@/assets/healthcare-clinic-vinyl-flooring.webp";
@@ -99,7 +99,7 @@ function Hero() {
             height={1072}
             fetchPriority="high"
             decoding="async"
-            className="h-[22rem] w-full rounded-2xl object-cover md:h-[30rem] lg:h-[34rem]"
+            className="h-[22rem] w-full rounded-2xl object-cover object-right md:h-[30rem] lg:h-[34rem]"
           />
           <div className="mt-6 lg:absolute lg:-left-16 lg:top-1/2 lg:mt-0 lg:w-[22rem] lg:-translate-y-1/2">
             <HeroQuoteForm variant="card" idPrefix="hq" />
