@@ -31,13 +31,13 @@ export function Header() {
   return (
     <>
       <div className="fixed inset-x-0 top-0 z-50">
-        <div className="bg-gradient-primary px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground">
-          Give us a call · <a href={business.phoneHref} className="underline-offset-4 hover:underline">{business.phone}</a>
+        <div className="bg-[oklch(0.25_0.07_258)] px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-white">
+          Give us a call · <a href={business.phoneHref} className="text-primary underline-offset-4 hover:underline">{business.phone}</a>
         </div>
       <header className="border-b border-border bg-background/95 backdrop-blur">
         <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-6">
           <Link to="/" className="flex shrink-0 items-center" aria-label={`${business.name} — Home`}>
-            <img src="/ironclad-logo.png" alt={`${business.name} logo`} width={1729} height={370} className="h-10 w-auto [filter:hue-rotate(45deg)] md:h-11" />
+            <img src="/ironclad-logo.png" alt={`${business.name} logo`} width={1729} height={370} className="h-10 w-auto [filter:hue-rotate(105deg)] md:h-11" />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
@@ -55,7 +55,7 @@ export function Header() {
                     {categories.map((c) => (
                       <div key={c.key}>
                         <p className="flex items-center gap-2 border-b border-black/10 pb-3">
-                          <span className="text-xl font-bold leading-none text-teal-700">{c.letter}</span>
+                          <span className="text-xl font-bold leading-none text-blue-700">{c.letter}</span>
                           <span className="text-sm font-semibold">{c.name}</span>
                         </p>
                         <ul className="mt-3 space-y-1">
@@ -64,8 +64,8 @@ export function Header() {
                               <Link
                                 to="/$slug"
                                 params={{ slug: serviceSlug(s.slug) }}
-                                className="block rounded-lg px-2 py-1.5 text-sm text-paper-muted transition-colors hover:bg-teal-100 hover:text-teal-800"
-                                activeProps={{ className: "text-teal-800" }}
+                                className="block rounded-lg px-2 py-1.5 text-sm text-paper-muted transition-colors hover:bg-blue-100 hover:text-blue-800"
+                                activeProps={{ className: "text-blue-800" }}
                               >
                                 {s.name}
                               </Link>
@@ -75,7 +75,7 @@ export function Header() {
                       </div>
                     ))}
                   </div>
-                  <Link to="/services" className="mt-5 flex items-center justify-between rounded-xl border border-teal-700/30 px-4 py-3 text-sm font-medium text-teal-800 hover:bg-teal-100">
+                  <Link to="/services" className="mt-5 flex items-center justify-between rounded-xl border border-blue-700/30 px-4 py-3 text-sm font-medium text-blue-800 hover:bg-blue-100">
                     Explore all 24 commercial flooring services <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -88,23 +88,23 @@ export function Header() {
               </Link>
               <div className={cn(panelCls, "left-1/2 w-[480px] -translate-x-1/2")}>
                 <div className="rounded-2xl border border-black/10 bg-paper p-4 text-paper-foreground shadow-deep">
-                  <p className="eyebrow px-2 pb-3 !text-teal-800">Greater Vancouver Coverage</p>
+                  <p className="eyebrow px-2 pb-3 !text-blue-800">Greater Vancouver Coverage</p>
                   <ul className="grid grid-cols-2 gap-1">
                     {areas.map((a) => (
                       <li key={a.slug}>
                         <Link
                           to="/$slug"
                           params={{ slug: areaSlug(a.slug) }}
-                          className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-paper-muted transition-colors hover:bg-teal-100 hover:text-teal-800"
-                          activeProps={{ className: "text-teal-800" }}
+                          className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-paper-muted transition-colors hover:bg-blue-100 hover:text-blue-800"
+                          activeProps={{ className: "text-blue-800" }}
                         >
-                          <MapPin className="h-3.5 w-3.5 text-teal-700" /> {a.name}
-                          {a.hq && <span className="rounded-full bg-teal-100 px-2 py-0.5 font-mono text-[10px] text-teal-800">HQ</span>}
+                          <MapPin className="h-3.5 w-3.5 text-blue-700" /> {a.name}
+                          {a.hq && <span className="rounded-full bg-blue-100 px-2 py-0.5 font-mono text-[10px] text-blue-800">HQ</span>}
                         </Link>
                       </li>
                     ))}
                   </ul>
-                  <Link to="/service-areas" className="mt-3 flex items-center justify-between rounded-xl border border-teal-700/30 px-4 py-3 text-sm font-medium text-teal-800 hover:bg-teal-100">
+                  <Link to="/service-areas" className="mt-3 flex items-center justify-between rounded-xl border border-blue-700/30 px-4 py-3 text-sm font-medium text-blue-800 hover:bg-blue-100">
                     All Metro Vancouver service areas <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -152,7 +152,7 @@ export function Header() {
         )}
       >
         <div className="flex items-center justify-between px-6 py-5">
-          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-10 w-auto [filter:hue-rotate(45deg)]" width={1729} height={370} />
+          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-10 w-auto [filter:hue-rotate(105deg)]" width={1729} height={370} />
           <button type="button" onClick={close} className="glass flex h-11 w-11 items-center justify-center rounded-full" aria-label="Close menu">
             <X className="h-5 w-5" />
           </button>

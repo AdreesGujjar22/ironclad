@@ -3,20 +3,20 @@ import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { areas, business, categories } from "@/lib/site";
 import { areaSlug } from "@/lib/urls";
 
-const linkCls = "text-muted-foreground transition-colors hover:text-primary-glow";
-const headCls = "mb-4 text-xs font-bold uppercase tracking-[0.16em] text-primary-glow";
+const linkCls = "text-white/70 transition-colors hover:text-primary";
+const headCls = "mb-4 text-xs font-bold uppercase tracking-[0.16em] text-primary";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="bg-[oklch(0.25_0.07_258)] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-12 w-auto [filter:hue-rotate(45deg)]" width={1729} height={370} loading="lazy" decoding="async" />
+          <img src="/ironclad-logo.png" alt={`${business.name} logo`} className="h-12 w-auto [filter:brightness(0)_invert(1)]" width={1729} height={370} loading="lazy" decoding="async" />
           <ul className="mt-6 space-y-3 text-sm">
             <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><a href={business.phoneHref} className={linkCls}>{business.phone}</a></li>
             <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><a href={`mailto:${business.email}`} className={`break-all ${linkCls}`}>{business.email}</a></li>
-            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="text-muted-foreground">{business.address}</span></li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="text-muted-foreground">{business.hours}</span></li>
+            <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="text-white/70">{business.address}</span></li>
+            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span className="text-white/70">{business.hours}</span></li>
             <li className="flex gap-3"><ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><a href={business.gmb} target="_blank" rel="noopener noreferrer" className={linkCls}>Google Business Profile</a></li>
           </ul>
         </div>
@@ -56,8 +56,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-6 py-5 text-xs text-muted-foreground">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
+      <div className="border-t border-white/15">
+        <p className="mx-auto max-w-7xl px-6 py-5 text-xs text-white/60">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
       </div>
     </footer>
   );

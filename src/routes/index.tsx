@@ -64,7 +64,7 @@ function Hero() {
     { icon: ShieldCheck, text: "Licensed & insured" },
   ];
   return (
-    <section className="bg-[radial-gradient(ellipse_at_top_right,oklch(0.93_0.05_195),transparent_55%),linear-gradient(to_bottom,oklch(0.97_0.02_200),oklch(0.998_0.002_200))] pb-16 pt-36 md:pt-44 lg:pb-24">
+    <section className="bg-[radial-gradient(ellipse_at_top_right,oklch(0.95_0.07_90),transparent_55%),linear-gradient(to_bottom,oklch(0.985_0.02_90),oklch(0.998_0.002_250))] pb-16 pt-36 md:pt-44 lg:pb-24">
       <div className={`${wrap} grid items-center gap-8 lg:grid-cols-12`}>
         <div className="lg:col-span-5 lg:pr-20">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
