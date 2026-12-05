@@ -44,7 +44,7 @@ function About() {
         imageAlt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
         crumb={[{ label: "About Us" }]}
       />
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading
@@ -67,7 +67,7 @@ function About() {
           </Reveal>
         </div>
       </section>
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading align="center" eyebrow="What We Stand For" title={<>Our <span className="text-gradient">values</span></>} />
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -85,7 +85,7 @@ function About() {
           </div>
         </div>
       </section>
-      <section className="px-6 py-24">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
           <Reveal dir="left">
             <h2 className="text-3xl font-semibold leading-[1.1] md:text-4xl">Built from the <span className="text-gradient">subfloor up</span></h2>

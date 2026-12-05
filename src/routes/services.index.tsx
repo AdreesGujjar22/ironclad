@@ -53,7 +53,7 @@ function ServicesPage() {
       </nav>
 
       {categories.map((c, ci) => (
-        <section key={c.key} id={c.key} className={ci % 2 ? "scroll-mt-36 bg-surface px-6 py-24" : "scroll-mt-36 px-6 py-24"}>
+        <section key={c.key} id={c.key} className={ci % 2 ? "scroll-mt-36 bg-surface px-6 py-20" : "scroll-mt-36 px-6 py-20"}>
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
               <div className="flex items-start gap-6">

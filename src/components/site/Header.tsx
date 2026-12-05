@@ -7,23 +7,15 @@ import { cn } from "@/lib/utils";
 import { serviceSlug, areaSlug } from "@/lib/urls";
 
 const linkCls =
-  "relative px-1 py-2 text-sm font-medium tracking-wide text-foreground/80 transition-colors hover:text-foreground after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:after:w-full";
-const activeCls = "text-primary-glow after:w-full";
+  "relative px-1 py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-primary-glow";
+const activeCls = "text-primary-glow";
 const panelCls =
   "invisible absolute top-full z-50 translate-y-3 pt-4 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100";
-const mobileLinkCls = "border-b border-border py-4 font-display text-xl";
+const mobileLinkCls = "border-b border-border py-4 text-lg font-semibold";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<"services" | "areas" | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -38,31 +30,24 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-all duration-500",
-          scrolled ? "glass py-3 shadow-deep" : "bg-transparent py-5",
-        )}
-      >
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-6">
+      <div className="fixed inset-x-0 top-0 z-50">
+        <div className="bg-primary px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground">
+          Give us a call · <a href={business.phoneHref} className="underline-offset-4 hover:underline">{business.phone}</a>
+        </div>
+      <header className="border-b border-border bg-background/95 backdrop-blur">
+        <div className="relative mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-6">
           <Link to="/" className="flex shrink-0 items-center" aria-label={`${business.name} — Home`}>
-            <img
-              src="/ironclad-logo.png"
-              alt={`${business.name} logo`}
-              width={1729}
-              height={370}
-              className={cn("w-auto transition-all duration-500", scrolled ? "h-10 md:h-11" : "h-11 md:h-14")}
-            />
+            <img src="/ironclad-logo.png" alt={`${business.name} logo`} width={1729} height={370} className="h-10 w-auto md:h-11" />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
             <Link to="/" className={linkCls} activeProps={{ className: activeCls }} activeOptions={{ exact: true }}>Home</Link>
             <Link to="/about" className={linkCls} activeProps={{ className: activeCls }}>About Us</Link>
 
             {/* Services mega menu — positioned against the full-width header row */}
             <div className="group">
               <Link to="/services" className={cn(linkCls, "flex items-center gap-1")} activeProps={{ className: activeCls }}>
-                Services <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
+                Services <ChevronDown className="h-3.5 w-3.5" />
               </Link>
               <div className={cn(panelCls, "inset-x-6")}>
                 <div className="rounded-2xl border border-black/10 bg-paper p-6 text-paper-foreground shadow-deep">
@@ -70,7 +55,7 @@ export function Header() {
                     {categories.map((c) => (
                       <div key={c.key}>
                         <p className="flex items-center gap-2 border-b border-black/10 pb-3">
-                          <span className="font-display text-2xl leading-none text-emerald-700">{c.letter}</span>
+                          <span className="text-xl font-bold leading-none text-emerald-700">{c.letter}</span>
                           <span className="text-sm font-semibold">{c.name}</span>
                         </p>
                         <ul className="mt-3 space-y-1">
@@ -99,7 +84,7 @@ export function Header() {
 
             <div className="group relative">
               <Link to="/service-areas" className={cn(linkCls, "flex items-center gap-1")} activeProps={{ className: activeCls }}>
-                Service Areas <ChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />
+                Service Areas <ChevronDown className="h-3.5 w-3.5" />
               </Link>
               <div className={cn(panelCls, "left-1/2 w-[480px] -translate-x-1/2")}>
                 <div className="rounded-2xl border border-black/10 bg-paper p-4 text-paper-foreground shadow-deep">
@@ -131,8 +116,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Button asChild variant="hero" className="hidden h-11 px-5 md:inline-flex">
-              <a href={business.phoneHref}><Phone /> {business.phone}</a>
+            <Button asChild variant="hero" className="hidden h-11 px-6 md:inline-flex">
+              <Link to="/contact">Get a Free Quote</Link>
             </Button>
             <button
               type="button"
@@ -146,6 +131,7 @@ export function Header() {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Mobile drawer: slides in from the right */}
       <div
@@ -161,7 +147,7 @@ export function Header() {
         aria-modal="true"
         aria-label="Menu"
         className={cn(
-          "fixed inset-y-0 right-0 z-[70] flex w-[86vw] max-w-sm flex-col overflow-y-auto border-l border-border bg-surface shadow-deep transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.1,1)] lg:hidden",
+          "fixed inset-y-0 right-0 z-[70] flex w-[86vw] max-w-sm flex-col overflow-y-auto border-l border-border bg-surface shadow-deep transition-transform duration-300 lg:hidden",
           open ? "visible translate-x-0" : "invisible translate-x-full",
         )}
       >

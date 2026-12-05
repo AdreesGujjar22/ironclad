@@ -32,7 +32,7 @@ export function AreaPage({ a }: { a: Area }) {
         crumb={[{ label: "Service Areas", to: "/service-areas" }, { label: a.name }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading eyebrow={`Flooring contractor · ${a.name}`} title={<>Flooring crews in <span className="text-gradient">{place}</span></>} text={a.intro} />
@@ -81,7 +81,7 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Popular Here" title={<>Top services in <span className="text-gradient">{a.name}</span></>} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -94,7 +94,7 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Full Service List" title={<>Everything we offer in <span className="text-gradient">{a.name}</span></>} />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -114,7 +114,7 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="FAQ" title={<>Flooring in {a.name} <span className="text-gradient">FAQs</span></>} />

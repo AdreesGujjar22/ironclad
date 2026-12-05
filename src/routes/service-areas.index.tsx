@@ -44,7 +44,7 @@ function ServiceAreas() {
         crumb={[{ label: "Service Areas" }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Where We Work"
@@ -83,7 +83,7 @@ function ServiceAreas() {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading

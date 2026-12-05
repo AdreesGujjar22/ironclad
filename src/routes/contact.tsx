@@ -14,6 +14,7 @@ import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
+import { GmbSection } from "@/components/site/GmbSection";
 import { buildQuoteMailto, contactSchema } from "@/lib/contact";
 
 export const Route = createFileRoute("/contact")({
@@ -70,7 +71,7 @@ function Contact() {
         crumb={[{ label: "Contact Us" }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             {details.map((d, i) => {
@@ -106,7 +107,7 @@ function Contact() {
           </div>
 
           <Reveal dir="right" className="lg:col-span-7">
-            <form onSubmit={onSubmit} noValidate className="card-luxe rounded-3xl p-8 md:p-10">
+            <form onSubmit={onSubmit} noValidate className="card-paper rounded-2xl p-8 md:p-10">
               <p className="eyebrow">Request a free estimate</p>
               <h2 className="mt-4 text-2xl font-semibold md:text-3xl">Project details</h2>
               <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -160,6 +161,7 @@ function Contact() {
           </Reveal>
         </div>
       </section>
+      <GmbSection />
       <FaqBlock faqs={contactFaqs} title={<>Contact our Vancouver flooring team: <span className="text-gradient">FAQs</span></>} tone="surface" exclude="/contact" />
     </>
   );

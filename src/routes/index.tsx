@@ -1,25 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import * as Icons from "lucide-react";
-import { ArrowUpRight, Phone, Star, Quote } from "lucide-react";
-import heroVideo from "@/assets/videos/hero_floor_glide.mp4.asset.json";
-import heroPoster from "@/assets/hero-lobby.jpg";
+import { useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Clock, Layers, MapPin, Phone, ShieldCheck, Star } from "lucide-react";
+import heroImg from "@/assets/hero-lobby.jpg";
 import crewImg from "@/assets/about-crew.jpg";
 import healthImg from "@/assets/gallery-healthcare.jpg";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Reveal } from "@/components/site/Reveal";
-import { SectionHeading } from "@/components/site/SectionHeading";
-import { TiltCard } from "@/components/site/TiltCard";
-import { Counter } from "@/components/site/Counter";
-import { CtaBand } from "@/components/site/CtaBand";
-import { business, categories, services, servicesIn, whyChoose, reviews, stats } from "@/lib/site";
+import { HeroQuoteForm } from "@/components/site/HeroQuoteForm";
+import { LinkedText } from "@/components/site/LinkedText";
+import { business, categories, reviews, servicesIn, areas } from "@/lib/site";
+import { googleProfileQuery } from "@/lib/google-profile";
 import { faqLd, pageHead } from "@/lib/seo";
 import { homeMeta } from "@/lib/seo-meta";
 import { homeFaqs as faqs } from "@/lib/seo-content";
-import { HeroQuoteForm } from "@/components/site/HeroQuoteForm";
-import { LinkedText } from "@/components/site/LinkedText";
-import { serviceSlug } from "@/lib/urls";
+import { areaSlug, serviceSlug } from "@/lib/urls";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -33,263 +29,238 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const wrap = "mx-auto max-w-7xl px-6";
+const inlineLink = "font-semibold text-primary-glow underline decoration-primary/40 underline-offset-4 hover:decoration-primary";
+
 function Home() {
   return (
     <>
       <Hero />
-      <Marquee />
-      <AboutPreview />
-      <ServicesSection />
-      <LocalCopy />
-      <WhyChoose />
+      <Services />
+      <Testimonial />
+      <About />
       <Reviews />
       <Faqs />
-      <CtaBand />
+      <Areas />
+      <ContactBand />
     </>
   );
 }
 
+function Stars({ n = 5 }: { n?: number }) {
+  return (
+    <span className="flex text-primary-glow" aria-label={`${n} out of 5 stars`}>
+      {Array.from({ length: n }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
+    </span>
+  );
+}
+
 function Hero() {
-  const layer = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const x = e.clientX / window.innerWidth - 0.5;
-      const y = e.clientY / window.innerHeight - 0.5;
-      if (layer.current) layer.current.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 0)`;
-    };
-    const onScroll = () => {
-      if (layer.current) layer.current.style.opacity = String(Math.max(0, 1 - window.scrollY / 700));
-    };
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
+  const { data } = useQuery(googleProfileQuery);
+  const rating = data?.rating ?? null;
+  const trust = [
+    { icon: Clock, text: "24/7 crew availability" },
+    { icon: Layers, text: "Subfloor-first installs" },
+    { icon: ShieldCheck, text: "Licensed & insured" },
+  ];
   return (
-    <section className="noise relative flex min-h-screen items-center overflow-hidden pt-28">
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        src={heroVideo.url}
-        poster={heroPoster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      />
-      <div className="bg-overlay-side absolute inset-0" />
-      <div className="bg-overlay absolute inset-0" />
-      <div className="grid-lines absolute inset-0 opacity-30" />
-
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 pb-24 lg:grid-cols-12">
-        <div ref={layer} className="lg:col-span-7" style={{ transition: "transform 0.4s ease-out" }}>
-          <Reveal>
-            <p className="eyebrow mb-6 flex items-center gap-3">
-              <span className="h-px w-10 bg-primary" /> Vancouver · Burnaby · New Westminster · Tri-Cities
-            </p>
-            <h1 className="text-[2.2rem] font-semibold leading-[1.05] sm:text-5xl xl:text-6xl">
-              Commercial Flooring Experts in <span className="text-gradient">Vancouver, BC</span> Across Metro Vancouver
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Floors forged for the heaviest days. Ironclad Commercial Floors is Metro Vancouver's heavy-duty commercial, institutional and industrial flooring specialist — from subfloor prep and epoxy to luxury vinyl, sheet vinyl, carpet and tile, with commercial flooring installation and repair in Vancouver on your schedule.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Button asChild variant="hero" size="xl">
-                <Link to="/services">Explore Commercial Flooring Services <ArrowUpRight /></Link>
-              </Button>
-              <Button asChild variant="glass" size="xl">
-                <Link to="/contact">Get a Free Flooring Estimate</Link>
-              </Button>
-            </div>
-            <a href={business.phoneHref} className="mt-8 inline-flex items-center gap-3 text-sm text-muted-foreground hover:text-primary-glow">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40"><Phone className="h-4 w-4 text-primary" /></span>
-              24/7 dispatch · <span className="font-semibold text-foreground">{business.phone}</span>
-            </a>
-          </Reveal>
+    <section className="bg-background pb-16 pt-36 md:pt-44 lg:pb-24">
+      <div className={`${wrap} grid items-center gap-8 lg:grid-cols-12`}>
+        <div className="lg:col-span-5">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
+            <Star className="h-3.5 w-3.5 fill-current text-primary-glow" />
+            {rating !== null ? `Rated ${rating.toFixed(1)} on Google` : "Trusted across Metro Vancouver"}
+          </p>
+          <h1 className="text-4xl font-bold leading-[1.1] md:text-5xl">
+            Commercial Flooring Experts in <span className="text-gradient">Vancouver, BC</span>
+          </h1>
+          <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-muted-foreground">
+            Heavy-duty epoxy, vinyl, carpet and tile for offices, clinics, schools and warehouses — installed after hours, built on a properly prepared subfloor.
+          </p>
+          <ul className="mt-7 space-y-3">
+            {trust.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 text-sm font-semibold">
+                <Icon className="h-5 w-5 text-primary" /> {text}
+              </li>
+            ))}
+          </ul>
+          <Button asChild variant="glass" className="mt-8 h-12 px-6">
+            <Link to="/services">Explore our services <ArrowRight /></Link>
+          </Button>
         </div>
 
-        <Reveal dir="right" delay={150} className="lg:col-span-5">
-          <HeroQuoteForm />
-        </Reveal>
-      </div>
-
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 font-mono text-[10px] tracking-[0.4em] text-muted-foreground">
-        SCROLL
-        <span className="h-12 w-px overflow-hidden bg-border">
-          <span className="block h-1/2 w-full animate-[scan_1.8s_ease-in-out_infinite] bg-primary" />
-        </span>
-      </div>
-    </section>
-  );
-}
-
-function Marquee() {
-  const items = ["Commercial Epoxy", "Polished Concrete", "Luxury Vinyl", "Sheet Vinyl", "Rubber Flooring", "Carpet Tile", "Porcelain Tile", "Quarry Tile", "Self-Levelling", "Crack Stitching", "Warehouses", "Restaurants", "Healthcare", "Education"];
-  return (
-    <div className="relative overflow-hidden border-y border-border bg-surface py-6">
-      <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-        {[...items, ...items].map((t, i) => (
-          <span key={i} className="flex items-center gap-12 font-display text-xl text-foreground/85 md:text-2xl">
-            {t}
-            <span className="h-2 w-2 rotate-45 bg-primary" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function AboutPreview() {
-  return (
-    <section className="relative overflow-hidden px-6 py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-        <Reveal dir="left" className="relative">
-          <TiltCard className="rounded-3xl" max={6}>
-            <img src={crewImg} alt="Ironclad Commercial Floors crew installing plank flooring in Vancouver, BC" loading="lazy" decoding="async" width={1600} height={1072} className="aspect-[4/5] w-full rounded-3xl object-cover shadow-deep" />
-          </TiltCard>
-          <div className="card-luxe absolute -bottom-8 -right-4 w-56 rounded-2xl p-5 md:-right-10">
-            <p className="font-display text-4xl font-semibold text-primary-glow">24/7</p>
-            <p className="mt-1 text-sm text-muted-foreground">Crews scheduled around your operating hours</p>
+        <div className="relative lg:col-span-7">
+          <img
+            src={heroImg}
+            alt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
+            width={1600}
+            height={1072}
+            fetchPriority="high"
+            decoding="async"
+            className="h-[22rem] w-full rounded-2xl object-cover md:h-[30rem] lg:h-[34rem]"
+          />
+          <div className="mt-6 lg:absolute lg:-left-20 lg:top-1/2 lg:mt-0 lg:w-[22rem] lg:-translate-y-1/2">
+            <HeroQuoteForm variant="card" idPrefix="hq" />
           </div>
-          <img src={healthImg} alt="Healthcare flooring installed by Ironclad in a Vancouver clinic" loading="lazy" decoding="async" width={400} height={300} className="absolute -left-6 -top-8 hidden w-40 rotate-[-6deg] rounded-2xl border border-border object-cover shadow-deep md:block" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section className="bg-background py-20">
+      <div className={wrap}>
+        <Reveal className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-3">Our Services</p>
+            <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Commercial Flooring Services in Vancouver</h2>
+          </div>
+          <Button asChild variant="glass" className="h-11 px-6">
+            <Link to="/services">View all services <ArrowRight /></Link>
+          </Button>
         </Reveal>
-        <div>
-          <SectionHeading
-            eyebrow="About Ironclad"
-            title={<>Craft you can stand on. <span className="text-gradient">Every square foot.</span></>}
-            text="Ironclad was founded on one simple belief: commercial floors fail from the bottom up. That's why every project starts below the surface — testing, grinding and levelling — before our installers lay a single tile, plank or base."
-          />
-          <Reveal delay={150}>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {["Institutional & industrial focus", "Certified, insured installers", "Phased, after-hours installs", "Clear itemized proposals"].map((t) => (
-                <li key={t} className="flex items-center gap-3 text-sm"><Icons.CheckCircle2 className="h-5 w-5 text-primary" /> {t}</li>
-              ))}
-            </ul>
-            <Button asChild variant="hero" size="xl" className="mt-10">
-              <Link to="/about">About Ironclad Commercial Floors <ArrowUpRight /></Link>
-            </Button>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
 
-function ServicesSection() {
-  return (
-    <section className="relative px-6 py-28">
-      <div className="grid-lines absolute inset-0 opacity-40" />
-      <div className="relative mx-auto max-w-7xl">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Our Services"
-            title={<>{services.length} commercial flooring services <span className="text-gradient">in Vancouver</span></>}
-            text="Four specialties, each delivered by crews with the right tools, materials and prep for commercial-grade performance."
-          />
-          <Reveal>
-            <Button asChild variant="glass" size="xl"><Link to="/services">All Commercial Flooring Services <ArrowUpRight /></Link></Button>
-          </Reveal>
-        </div>
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {categories.map((c, i) => (
-            <Reveal key={c.key} delay={i * 120} className="h-full">
-              <TiltCard className="group h-full rounded-3xl">
-                <article className="card-luxe flex h-full flex-col overflow-hidden rounded-3xl">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <img src={c.image} alt={`${c.name} commercial flooring in Vancouver, BC`} loading="lazy" decoding="async" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                    <span className="glass absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full font-display text-lg text-emerald-100">{c.letter}</span>
+            <Reveal key={c.key} delay={(i % 2) * 80}>
+              <Link to="/services" hash={c.key} className="card-luxe group block overflow-hidden rounded-xl">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={c.image}
+                    alt={`${c.name} commercial flooring in Vancouver, BC`}
+                    loading="lazy"
+                    decoding="async"
+                    width={1600}
+                    height={1072}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                  <div>
+                    <h3 className="font-semibold">{c.name}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{servicesIn(c.key).length} services</p>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-xl font-semibold">{c.name}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{c.blurb}</p>
-                    <Link to="/services" hash={c.key} className="mt-5 inline-flex items-center gap-2 self-start text-sm font-semibold text-primary-glow hover:underline">
-                      View {servicesIn(c.key).length} {c.name} flooring services <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </article>
-              </TiltCard>
+                  <ChevronRight className="h-5 w-5 text-primary-glow transition-transform group-hover:translate-x-1" />
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>
+
+        <p className="mt-8 text-center text-sm text-muted-foreground">
+          Replacing or fixing a floor? See our{" "}
+          <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-installation") }} className={inlineLink}>installation</Link>{" "}
+          and{" "}
+          <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-repair") }} className={inlineLink}>repair</Link>{" "}
+          services.
+        </p>
       </div>
     </section>
   );
 }
 
-function WhyChoose() {
+function Testimonial() {
+  const r = reviews[0];
+  if (!r) return null;
   return (
-    <section className="relative overflow-hidden bg-surface px-6 py-28">
-      <div className="absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-primary/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl">
-        <SectionHeading align="center" eyebrow="Why Choose Us" title={<>The Ironclad <span className="text-gradient">difference</span></>} text="What facility managers, contractors and owners count on when they call us." />
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.map((w, i) => {
-            const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[w.icon] ?? Icons.Check;
-            return (
-              <Reveal key={w.title} delay={i * 90}>
-                <TiltCard className="h-full rounded-3xl">
-                  <div className="card-luxe group h-full rounded-3xl p-8 transition-colors hover:border-primary/40">
-                    <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary-glow transition-transform group-hover:rotate-6 group-hover:scale-110">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-lg font-semibold">{w.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
-        </div>
-        <div className="card-luxe mt-16 grid grid-cols-2 gap-6 rounded-3xl p-8 md:grid-cols-4">
-          {stats.map((s) => (
-            <Reveal key={s.label} className="text-center">
-              <p className="font-display text-4xl font-semibold text-gradient md:text-5xl"><Counter value={s.value} suffix={s.suffix} /></p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">{s.label}</p>
-            </Reveal>
-          ))}
-        </div>
+    <section className="border-y border-border bg-surface py-20">
+      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
+        <Reveal>
+          <figure className="mx-auto max-w-lg text-center lg:text-left">
+            <div className="flex justify-center lg:justify-start"><Stars n={r.rating} /></div>
+            <blockquote className="mt-5 text-xl font-medium leading-relaxed md:text-2xl">“{r.text}”</blockquote>
+            <figcaption className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                {r.name.split(" ").map((n) => n[0]).join("")}
+              </span>
+              <span className="text-left">
+                <span className="block text-sm font-semibold">{r.name}</span>
+                <span className="block text-xs text-muted-foreground">{r.role}</span>
+              </span>
+            </figcaption>
+            <Button asChild variant="glass" className="mt-8 h-11 px-6">
+              <a href={business.gmb} target="_blank" rel="noreferrer">Read more reviews <ArrowUpRight /></a>
+            </Button>
+          </figure>
+        </Reveal>
+        <img
+          src={healthImg}
+          alt="Healthcare flooring installed by Ironclad in a Vancouver clinic"
+          loading="lazy"
+          decoding="async"
+          width={1600}
+          height={1072}
+          className="aspect-[4/3] w-full rounded-2xl object-cover"
+        />
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="bg-background py-20">
+      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
+        <img
+          src={crewImg}
+          alt="Ironclad Commercial Floors crew installing plank flooring in Vancouver, BC"
+          loading="lazy"
+          decoding="async"
+          width={1600}
+          height={1072}
+          className="aspect-[4/3] w-full rounded-2xl object-cover"
+        />
+        <Reveal>
+          <p className="eyebrow mb-3">Commercial · Institutional · Industrial</p>
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Flooring Solutions for Any Commercial Project</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">
+            Commercial floors fail from the bottom up, so every project starts below the surface: moisture testing, grinding and levelling before a single tile, plank or base goes down. Our crews handle{" "}
+            <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-installation") }} className={inlineLink}>installation</Link>,{" "}
+            <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-repair") }} className={inlineLink}>repair</Link> and{" "}
+            <Link to="/$slug" params={{ slug: serviceSlug("commercial-floor-replacement") }} className={inlineLink}>full replacement</Link>{" "}
+            in phases, with night and weekend schedules that keep your doors open.
+          </p>
+          <Button asChild variant="hero" className="mt-7 h-12 px-7">
+            <Link to="/about">About Ironclad <ArrowUpRight /></Link>
+          </Button>
+        </Reveal>
       </div>
     </section>
   );
 }
 
 function Reviews() {
+  const track = useRef<HTMLDivElement>(null);
+  const items = reviews.slice(1);
+  const scroll = (dir: 1 | -1) => {
+    const el = track.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
   return (
-    <section className="relative px-6 py-28">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Customer Reviews" title={<>Trusted on the <span className="text-gradient">toughest sites</span></>} />
-          <Reveal>
-            <a href={business.gmb} target="_blank" rel="noreferrer" className="card-luxe flex items-center gap-4 rounded-2xl px-5 py-4 transition-colors hover:border-primary/50">
-              <div className="flex text-primary-glow">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <span className="text-sm">Read our Google reviews <ArrowUpRight className="ml-1 inline h-4 w-4" /></span>
-            </a>
-          </Reveal>
-        </div>
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((r, i) => (
-            <Reveal key={r.name} delay={(i % 3) * 100} dir={i % 2 ? "right" : "left"}>
-              <TiltCard className="h-full rounded-3xl">
-                <figure className="card-luxe relative h-full rounded-3xl p-8">
-                  <Quote className="absolute right-6 top-6 h-10 w-10 text-primary/20" />
-                  <div className="flex text-primary-glow">{Array.from({ length: r.rating }).map((_, k) => <Star key={k} className="h-4 w-4 fill-current" />)}</div>
-                  <blockquote className="mt-5 text-[15px] leading-relaxed text-foreground/90">"{r.text}"</blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
-                    <span className="bg-gradient-primary flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-semibold text-primary-foreground">
-                      {r.name.split(" ").map((n) => n[0]).join("")}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-semibold">{r.name}</span>
-                      <span className="block text-xs text-muted-foreground">{r.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </TiltCard>
-            </Reveal>
+    <section className="border-t border-border bg-surface py-20">
+      <div className={wrap}>
+        <Reveal className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow mb-3">Customer Reviews</p>
+            <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">What Metro Vancouver Clients Say</h2>
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => scroll(-1)} aria-label="Previous reviews" className="glass flex h-11 w-11 items-center justify-center rounded-full hover:border-primary/60"><ArrowLeft className="h-4 w-4" /></button>
+            <button type="button" onClick={() => scroll(1)} aria-label="Next reviews" className="glass flex h-11 w-11 items-center justify-center rounded-full hover:border-primary/60"><ArrowRight className="h-4 w-4" /></button>
+          </div>
+        </Reveal>
+        <div ref={track} className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((r) => (
+            <figure key={r.name} className="card-luxe flex shrink-0 basis-[85%] snap-start flex-col rounded-xl p-6 md:basis-[calc(50%-0.625rem)] lg:basis-[calc(33.333%-0.84rem)]">
+              <Stars n={r.rating} />
+              <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/90">“{r.text}”</blockquote>
+              <figcaption className="mt-5 border-t border-border pt-4">
+                <span className="block text-sm font-semibold">{r.name}</span>
+                <span className="block text-xs text-muted-foreground">{r.role}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -299,54 +270,94 @@ function Reviews() {
 
 function Faqs() {
   return (
-    <section className="relative bg-surface px-6 py-28">
-      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionHeading eyebrow="FAQs" title={<>Commercial flooring in Vancouver: <span className="text-gradient">your questions</span></>} text="Still curious? Our estimators are a phone call away, day or night." />
-          <Reveal delay={100}>
-            <Button asChild variant="hero" size="xl" className="mt-8"><a href={business.phoneHref}><Phone /> Call {business.phone}</a></Button>
-          </Reveal>
-        </div>
-        <Reveal className="lg:col-span-7" dir="right">
-          <Accordion type="single" collapsible defaultValue="item-0" className="space-y-3">
-            {faqs.map((f, i) => (
-              <AccordionItem key={f.q} value={`item-${i}`} className="card-luxe rounded-2xl border px-6">
-                <AccordionTrigger className="py-5 text-left font-display text-base hover:no-underline">{f.q}</AccordionTrigger>
-                <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground"><LinkedText text={f.a} exclude="/" cta={{ label: "Request a free commercial flooring quote in Vancouver", to: "/contact" }} /></AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+    <section className="bg-background py-20">
+      <div className="mx-auto max-w-3xl px-6">
+        <Reveal className="text-center">
+          <p className="eyebrow mb-3">FAQs</p>
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Frequently Asked Questions</h2>
         </Reveal>
+        <Accordion type="single" collapsible className="mt-10 space-y-3">
+          {faqs.map((f, i) => (
+            <AccordionItem key={f.q} value={`item-${i}`} className="card-luxe rounded-xl border px-5">
+              <AccordionTrigger className="py-4 text-left text-[15px] font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+              <AccordionContent className="pb-4 text-sm leading-relaxed text-muted-foreground">
+                <LinkedText text={f.a} exclude="/" cta={{ label: "Request a free commercial flooring quote in Vancouver", to: "/contact" }} />
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );
 }
 
-function LocalCopy() {
-  const link = "font-medium text-primary-glow underline decoration-primary/40 underline-offset-4";
+function Areas() {
+  const points = [
+    { title: "On-site consultations", text: "Free measurements and written estimates at your facility." },
+    { title: "Crews on call 24/7", text: "Day, night and weekend installs around your operating hours." },
+    { title: "Metro-wide coverage", text: `Based in Vancouver, serving ${areas.length} communities across the region.` },
+  ];
   return (
-    <section className="relative px-6 py-24">
-      <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
-        <Reveal dir="left">
-          <p className="eyebrow mb-5 flex items-center gap-3"><span className="h-px w-10 bg-primary" />Installation in Vancouver</p>
-          <h2 className="text-3xl font-semibold leading-[1.1] md:text-4xl">Commercial flooring installation <span className="text-gradient">in Vancouver</span></h2>
-          <p className="mt-6 leading-relaxed text-muted-foreground">
-            From a single tenant suite to a multi-floor fit-out, our crews handle <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-installation") }} className={link}>commercial flooring installation in Vancouver</Link> from slab to handover. We test moisture, grind and level the substrate, then install luxury vinyl, sheet vinyl, carpet tile, rubber, porcelain tile or epoxy with clean transitions and tight seams.
-          </p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Night, weekend and phased schedules keep offices, clinics, schools and restaurants open while we work, and one crew lead means one schedule and one warranty for the whole floor package.
-          </p>
+    <section className="border-y border-border bg-surface py-20">
+      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
+        <Reveal>
+          <p className="eyebrow mb-3">Local Service Areas</p>
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Serving Metro Vancouver Businesses</h2>
+          <ul className="mt-6 space-y-4">
+            {points.map((p) => (
+              <li key={p.title} className="text-sm leading-relaxed text-muted-foreground">
+                <span className="font-semibold text-foreground">{p.title}.</span> {p.text}
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-7 flex flex-wrap gap-2">
+            {areas.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  to="/$slug"
+                  params={{ slug: areaSlug(a.slug) }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-primary/60 hover:text-primary-glow"
+                >
+                  <MapPin className="h-3 w-3 text-primary" /> {a.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Reveal>
-        <Reveal dir="right">
-          <p className="eyebrow mb-5 flex items-center gap-3"><span className="h-px w-10 bg-primary" />Repair in Vancouver</p>
-          <h2 className="text-3xl font-semibold leading-[1.1] md:text-4xl">Commercial flooring repair <span className="text-gradient">in Vancouver</span></h2>
-          <p className="mt-6 leading-relaxed text-muted-foreground">
-            Lifting vinyl, failed seams, cracked tile, spalled joints and worn coatings do not always mean a new floor. Our <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-repair") }} className={link}>commercial flooring repair in Vancouver</Link> finds the root cause first, whether moisture, movement or adhesive, so the fix lasts.
-          </p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            When a floor is truly finished, we manage <Link to="/$slug" params={{ slug: serviceSlug("commercial-floor-replacement") }} className={link}>full floor replacement</Link> in phases. We serve <Link to="/service-areas" className={link}>Vancouver, Burnaby, New Westminster, Coquitlam and Port Coquitlam</Link> with free on-site estimates.
-          </p>
+        <div className="overflow-hidden rounded-2xl border border-border">
+          <iframe
+            title="Google Maps: IRONCLAD COMMERCIAL FLOORS, 783 E 60th Ave, Vancouver, BC"
+            src={business.mapEmbed}
+            className="block h-[24rem] w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactBand() {
+  return (
+    <section className="bg-background py-20">
+      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
+        <Reveal className="lg:col-span-5">
+          <h2 className="text-3xl font-bold leading-[1.15] md:text-4xl">Ready to get started? Let's talk about your project.</h2>
+          <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Free on-site estimates</li>
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Day, night &amp; weekend crews</li>
+            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> One crew, one schedule, one warranty</li>
+          </ul>
+          <a href={business.phoneHref} className="mt-7 inline-flex items-center gap-3 text-sm font-semibold hover:text-primary-glow">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40"><Phone className="h-4 w-4 text-primary" /></span>
+            {business.phone}
+          </a>
         </Reveal>
+        <div className="card-luxe rounded-2xl p-6 md:p-8 lg:col-span-7">
+          <HeroQuoteForm variant="plain" idPrefix="cb" />
+        </div>
       </div>
     </section>
   );

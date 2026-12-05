@@ -31,7 +31,7 @@ export function ServicePage({ s }: { s: Service }) {
         imageAlt={`${s.name} in Vancouver, BC by Ironclad Commercial Floors`}
         crumb={[{ label: "Services", to: "/services" }, { label: s.name }]}
       />
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading eyebrow="Overview" title={s.headline} text={s.intro} />
@@ -87,7 +87,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Our Process" title={<>{s.name}: <span className="text-gradient">our process</span></>} />
           <ol className="mt-14 grid gap-6 md:grid-cols-4">
@@ -104,7 +104,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="FAQ" title={<>{s.name} in Vancouver <span className="text-gradient">FAQs</span></>} />
@@ -127,7 +127,7 @@ export function ServicePage({ s }: { s: Service }) {
                     params={{ slug: areaSlug(a.slug) }}
                     className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-primary/50 hover:text-primary-glow"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-primary" /> {s.name} in {a.name}
+                    <MapPin className="h-3.5 w-3.5 text-primary" /> {a.name}
                   </Link>
                 </li>
               ))}
@@ -136,7 +136,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading eyebrow={cat.name} title={`Related to ${s.name}`} />

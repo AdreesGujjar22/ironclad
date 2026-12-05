@@ -13,10 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { ReviewsBadge } from "@/components/site/ReviewsBadge";
 import { FloatingContact } from "@/components/site/FloatingContact";
-import { GmbSection } from "@/components/site/GmbSection";
-import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { localBusinessLd } from "@/lib/seo";
@@ -139,15 +136,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only z-[100] rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
-      <ScrollProgress />
       <Header />
       <main id="main">
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </main>
-      <GmbSection />
       <Footer />
-      <ReviewsBadge />
       <FloatingContact />
       <Toaster />
     </QueryClientProvider>
