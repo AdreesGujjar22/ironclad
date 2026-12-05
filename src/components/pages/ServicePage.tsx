@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { areas, getCategory, services, servicesIn, type Service } from "@/lib/site";
 import { serviceHero, serviceSeo } from "@/lib/seo-meta";
+import { serviceCopy } from "@/lib/content";
 import { areaSlug, serviceSlug, serviceUrl } from "@/lib/urls";
 import { processSteps, serviceExtra, serviceFaqs } from "@/lib/seo-content";
 import { PageHero } from "@/components/site/PageHero";
@@ -12,6 +13,7 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { LinkedText } from "@/components/site/LinkedText";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { altFor } from "@/lib/images";
 
 export function ServicePage({ s }: { s: Service }) {
   const cat = getCategory(s.category);
@@ -28,13 +30,13 @@ export function ServicePage({ s }: { s: Service }) {
         title={seo?.h1 ?? `${s.name} in Vancouver, BC`}
         text={serviceHero(s.name, s.short)}
         image={s.image}
-        imageAlt={`${s.name} in Vancouver, BC by Ironclad Commercial Floors`}
+        imageAlt={altFor(s.image, `${s.name} in Vancouver, BC by Ironclad`)}
         crumb={[{ label: "Services", to: "/services" }, { label: s.name }]}
       />
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Overview" title={s.headline} text={s.intro} />
+            <SectionHeading eyebrow="Overview" title={s.headline} text={serviceCopy[s.slug]?.body[0] ?? s.intro} />
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {s.benefits.map((b, i) => (
                 <Reveal key={b.title} delay={i * 90}>
@@ -87,7 +89,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Our Process" title={<>{s.name}: <span className="text-gradient">our process</span></>} />
           <ol className="mt-14 grid gap-6 md:grid-cols-4">
@@ -104,7 +106,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="FAQ" title={<>{s.name} in Vancouver <span className="text-gradient">FAQs</span></>} />
@@ -127,7 +129,7 @@ export function ServicePage({ s }: { s: Service }) {
                     params={{ slug: areaSlug(a.slug) }}
                     className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-primary/50 hover:text-primary-glow"
                   >
-                    <MapPin className="h-3.5 w-3.5 text-primary" /> {s.name} in {a.name}
+                    <MapPin className="h-3.5 w-3.5 text-primary" /> {a.name}
                   </Link>
                 </li>
               ))}
@@ -136,7 +138,7 @@ export function ServicePage({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading eyebrow={cat.name} title={`Related to ${s.name}`} />

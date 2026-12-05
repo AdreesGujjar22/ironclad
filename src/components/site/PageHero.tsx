@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 
+/** Compact inner-page hero: text on the left, one image on the right. */
 export function PageHero({
   eyebrow,
   title,
@@ -18,30 +19,31 @@ export function PageHero({
   crumb: { label: string; to?: string }[];
 }) {
   return (
-    <section className="noise relative flex min-h-[78vh] items-end overflow-hidden pb-20 pt-40">
-      <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full scale-105 object-cover" width={1920} height={1080} fetchPriority="high" decoding="async" />
-      <div className="bg-overlay-side absolute inset-0" />
-      <div className="bg-overlay absolute inset-0" />
-      <div className="grid-lines absolute inset-0 opacity-40" />
-      <div className="relative mx-auto w-full max-w-7xl px-6">
+    <section className="border-b border-border bg-surface pb-14 pt-36 md:pb-20 md:pt-44">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-14">
         <Reveal>
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
             <Link to="/" className="hover:text-primary-glow">Home</Link>
             {crumb.map((c) => (
               <span key={c.label} className="flex items-center gap-2">
                 <ChevronRight className="h-3 w-3" />
-                {c.to ? (
-                  <Link to={c.to} className="hover:text-primary-glow">{c.label}</Link>
-                ) : (
-                  <span className="text-primary-glow">{c.label}</span>
-                )}
+                {c.to ? <Link to={c.to} className="hover:text-primary-glow">{c.label}</Link> : <span className="text-primary-glow">{c.label}</span>}
               </span>
             ))}
           </nav>
-          <p className="eyebrow mb-5 flex items-center gap-3"><span className="h-px w-10 bg-primary" />{eyebrow}</p>
-          <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] md:text-7xl">{title}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{text}</p>
+          <p className="eyebrow mb-3">{eyebrow}</p>
+          <h1 className="text-3xl font-bold leading-[1.12] md:text-5xl">{title}</h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{text}</p>
         </Reveal>
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={1072}
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[16/10] w-full rounded-2xl border border-border object-cover"
+        />
       </div>
     </section>
   );

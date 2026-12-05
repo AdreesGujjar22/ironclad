@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { BLOG_PAGE_SIZE, blogImage, blogPageCount, getBlogPosts } from "@/lib/blog";
+import { pageCopy } from "@/lib/content";
 
 export function BlogListing({ page }: { page: number }) {
   const posts = getBlogPosts().slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE);
@@ -17,6 +18,7 @@ export function BlogListing({ page }: { page: number }) {
           </nav>
           <p className="eyebrow mb-5 flex items-center gap-3"><span className="h-px w-10 bg-primary" />Ironclad Commercial Floors</p>
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] md:text-7xl">Commercial Flooring <span className="text-gradient">Blogs</span></h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{pageCopy.blog.body[0]}</p>
         </div>
       </section>
       <section className="px-6 py-20 md:py-28">

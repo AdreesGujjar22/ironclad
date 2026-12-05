@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BlogListing } from "@/components/pages/BlogListing";
 import { pageHead } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo-meta";
 
 export const Route = createFileRoute("/blog/")({
   staticData: { sitemap: true },
   head: () => pageHead({
-    title: "Commercial Flooring Blogs | Ironclad Commercial Floors",
-    description: "The commercial flooring blogs from Ironclad Commercial Floors in Vancouver, BC.",
+    title: pageMeta.blog.title,
+    description: pageMeta.blog.description,
     path: "/blog",
     crumbs: [{ name: "Blogs", path: "/blog" }],
   }),

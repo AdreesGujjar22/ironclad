@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
-import crewImg from "@/assets/about-crew.jpg";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
@@ -12,9 +12,11 @@ import { Label } from "@/components/ui/label";
 import { business, categories, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { buildQuoteMailto, contactSchema } from "@/lib/contact";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -36,7 +38,7 @@ const details = [
   { icon: Clock, label: "Hours", value: `${business.hours} — ${business.hoursDetail}` },
 ];
 
-const fieldCls = "h-12 rounded-xl border-black/15 bg-white text-paper-foreground placeholder:text-paper-muted focus-visible:ring-emerald-600";
+const fieldCls = "h-12 rounded-xl border-black/15 bg-white text-paper-foreground placeholder:text-paper-muted focus-visible:ring-blue-600";
 
 function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -64,13 +66,13 @@ function Contact() {
       <PageHero
         eyebrow="Contact Us"
         title={<>Contact Commercial Flooring Contractors in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Let's talk about your floor. Tell us about the space and the schedule, and we'll book a free site visit, test the substrate and send a clear, itemized quote for installation or repair in Vancouver."
+        text={pageCopy.contact.body[0]!}
         image={crewImg}
-        imageAlt="Contact Ironclad Commercial Floors — flooring crew on site in Vancouver, BC"
+        imageAlt={altFor(crewImg, "Contact Ironclad Commercial Floors in Vancouver, BC")}
         crumb={[{ label: "Contact Us" }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-5">
             {details.map((d, i) => {
@@ -106,7 +108,7 @@ function Contact() {
           </div>
 
           <Reveal dir="right" className="lg:col-span-7">
-            <form onSubmit={onSubmit} noValidate className="card-luxe rounded-3xl p-8 md:p-10">
+            <form onSubmit={onSubmit} noValidate className="card-paper rounded-2xl p-8 md:p-10">
               <p className="eyebrow">Request a free estimate</p>
               <h2 className="mt-4 text-2xl font-semibold md:text-3xl">Project details</h2>
               <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -127,7 +129,7 @@ function Contact() {
                     id="service"
                     name="service"
                     defaultValue=""
-                    className="h-12 w-full rounded-xl border border-black/15 bg-white px-3 text-sm text-paper-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-600"
+                    className="h-12 w-full rounded-xl border border-black/15 bg-white px-3 text-sm text-paper-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-600"
                   >
                     <option value="">Not sure yet</option>
                     {categories.map((c) => (
@@ -146,7 +148,7 @@ function Contact() {
                     rows={5}
                     maxLength={2000}
                     placeholder="Building type, approx. square footage, timeline…"
-                    className="rounded-xl border-black/15 bg-white text-paper-foreground placeholder:text-paper-muted focus-visible:ring-emerald-600"
+                    className="rounded-xl border-black/15 bg-white text-paper-foreground placeholder:text-paper-muted focus-visible:ring-blue-600"
                   />
                 </Field>
               </div>

@@ -16,7 +16,7 @@ export function FaqBlock({
   tone?: "plain" | "surface";
 }) {
   return (
-    <section className={tone === "surface" ? "bg-surface px-6 py-28" : "px-6 py-28"}>
+    <section className={tone === "surface" ? "bg-surface px-6 py-20" : "px-6 py-20"}>
       <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading eyebrow="FAQs" title={title} />

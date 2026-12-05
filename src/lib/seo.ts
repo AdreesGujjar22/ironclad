@@ -17,6 +17,7 @@ export function pageHead({
   jsonLd = [],
   crumbs,
   image,
+  noindex = false,
 }: {
   title: string;
   description: string;
@@ -27,6 +28,8 @@ export function pageHead({
   crumbs?: { name: string; path: string }[];
   /** Custom social image (absolute URL or site-relative path); defaults to the sitewide OG image. */
   image?: { url: string; alt?: string };
+  /** Soft-404 and other thin pages: noindex and no canonical. */
+  noindex?: boolean;
 }) {
   const url = abs(path);
   const imageUrl = image ? (image.url.startsWith("/") ? `${SITE_URL}${image.url}` : image.url) : OG_IMAGE;
@@ -34,7 +37,7 @@ export function pageHead({
   const meta: Record<string, string>[] = [
     { title },
     { name: "description", content: description },
-    { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+    { name: "robots", content: noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:type", content: type },
@@ -54,7 +57,7 @@ export function pageHead({
   if (crumbs?.length) ld.push(breadcrumbLd(crumbs));
   return {
     meta,
-    links: [{ rel: "canonical", href: url }],
+    links: noindex ? [] : [{ rel: "canonical", href: url }],
     scripts: ld.map((d) => ({ type: "application/ld+json", children: JSON.stringify(d) })),
   };
 }

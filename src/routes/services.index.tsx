@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import epoxyImg from "@/assets/service-epoxy.jpg";
+import epoxyImg from "@/assets/epoxy-floor-coating-industrial-corridor.webp";
 import { categories, services, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { servicesIndexFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { PageHero } from "@/components/site/PageHero";
@@ -12,6 +13,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { serviceSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/services/")({
   staticData: { sitemap: true },
@@ -32,9 +34,9 @@ function ServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title={<>Commercial Flooring Services in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Ironclad Commercial Floors offers 24 commercial flooring services in Vancouver, BC: concrete and epoxy, vinyl and rubber, tile and carpet, plus installation, repair and replacement over a properly prepared substrate."
+        text={pageCopy.services.body[0]!}
         image={epoxyImg}
-        imageAlt="Commercial flooring services in Vancouver, BC — epoxy floor installed by Ironclad Commercial Floors"
+        imageAlt={altFor(epoxyImg, "Commercial flooring services in Vancouver, BC")}
         crumb={[{ label: "Services" }]}
       />
 
@@ -53,7 +55,7 @@ function ServicesPage() {
       </nav>
 
       {categories.map((c, ci) => (
-        <section key={c.key} id={c.key} className={ci % 2 ? "scroll-mt-36 bg-surface px-6 py-24" : "scroll-mt-36 px-6 py-24"}>
+        <section key={c.key} id={c.key} className={ci % 2 ? "scroll-mt-36 bg-surface px-6 py-20" : "scroll-mt-36 px-6 py-20"}>
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
               <div className="flex items-start gap-6">

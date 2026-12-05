@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Building2, CheckCircle2, MapPin, Phone } from "lucide-react";
 import { business, categories, getArea, getService, services, servicesIn, type Area, type Service } from "@/lib/site";
-import { areaHero, areaSeo } from "@/lib/seo-meta";
+import { areaSeo } from "@/lib/seo-meta";
 import { areaSlug, areaUrl, serviceSlug } from "@/lib/urls";
 import { areaExtra, areaFaqs } from "@/lib/seo-content";
 import { PageHero } from "@/components/site/PageHero";
@@ -13,11 +13,12 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { LinkedText } from "@/components/site/LinkedText";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { altFor } from "@/lib/images";
 
 export function AreaPage({ a }: { a: Area }) {
   const featured = a.featuredServices.map(getService).filter((s): s is Service => Boolean(s));
   const nearby = a.nearby.map(getArea).filter((n) => n !== undefined);
-  const place = a.slug === "vancouver" ? "South Vancouver" : a.name;
+  const place = a.name;
   const seo = areaSeo(a.slug);
   const extra = areaExtra[a.slug];
   const faqs = areaFaqs(a.slug, a.faqs);
@@ -26,17 +27,17 @@ export function AreaPage({ a }: { a: Area }) {
       <PageHero
         eyebrow={a.hq ? `${a.region} · Head Office` : a.region}
         title={seo?.h1 ?? `Commercial Flooring in ${a.name}, BC`}
-        text={areaHero(place, a.short)}
+        text={a.short}
         image={a.image}
-        imageAlt={`Commercial flooring in ${place}, BC by Ironclad Commercial Floors`}
+        imageAlt={altFor(a.image, `Commercial flooring in ${place}, BC`)}
         crumb={[{ label: "Service Areas", to: "/service-areas" }, { label: a.name }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading eyebrow={`Flooring contractor · ${a.name}`} title={<>Flooring crews in <span className="text-gradient">{place}</span></>} text={a.intro} />
-            <div className="mt-12 grid gap-5 sm:grid-cols-3">
+            {a.highlights.length > 0 && <div className="mt-12 grid gap-5 sm:grid-cols-3">
               {a.highlights.map((h, i) => (
                 <Reveal key={h.title} delay={i * 90}>
                   <div className="card-luxe h-full rounded-2xl p-6">
@@ -46,7 +47,7 @@ export function AreaPage({ a }: { a: Area }) {
                   </div>
                 </Reveal>
               ))}
-            </div>
+            </div>}
             {extra && (
               <Reveal className="mt-14">
                 <h2 className="text-2xl font-semibold md:text-3xl">Flooring installation &amp; repair <span className="text-gradient">in {place}</span></h2>
@@ -81,7 +82,7 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Popular Here" title={<>Top services in <span className="text-gradient">{a.name}</span></>} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -94,7 +95,7 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="Full Service List" title={<>Everything we offer in <span className="text-gradient">{a.name}</span></>} />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -114,9 +115,9 @@ export function AreaPage({ a }: { a: Area }) {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
-        <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
-          <div>
+      <section className="bg-surface px-6 py-20">
+        <div className={`mx-auto grid max-w-7xl gap-16 ${faqs.length ? "lg:grid-cols-2" : ""}`}>
+          {faqs.length > 0 && <div>
             <SectionHeading eyebrow="FAQ" title={<>Flooring in {a.name} <span className="text-gradient">FAQs</span></>} />
             <Accordion type="single" collapsible defaultValue="faq-0" className="mt-10 space-y-3">
               {faqs.map((f, i) => (
@@ -126,14 +127,14 @@ export function AreaPage({ a }: { a: Area }) {
                 </AccordionItem>
               ))}
             </Accordion>
-          </div>
+          </div>}
           <div>
             <SectionHeading eyebrow="Nearby" title={<>Commercial flooring near <span className="text-gradient">{place}</span></>} />
             <div className="mt-10 grid gap-4">
               {nearby.map((n) => (
                 <TiltCard key={n.slug} className="group rounded-2xl" max={4}>
                   <Link to="/$slug" params={{ slug: areaSlug(n.slug) }} className="card-luxe flex items-center gap-5 overflow-hidden rounded-2xl p-3 pr-6 transition-colors hover:border-primary/50">
-                    <img src={n.image} alt={`Commercial flooring in ${n.name}, BC`} loading="lazy" decoding="async" width={160} height={110} className="h-20 w-28 rounded-xl object-cover" />
+                    <img src={n.image} alt={altFor(n.image, `Commercial flooring in ${n.name}, BC`)} loading="lazy" decoding="async" width={160} height={110} className="h-20 w-28 rounded-xl object-cover" />
                     <span className="flex-1">
                       <span className="block font-semibold transition-colors group-hover:text-primary-glow">{n.name}</span>
                       <span className="line-clamp-1 text-xs text-muted-foreground">{n.short}</span>

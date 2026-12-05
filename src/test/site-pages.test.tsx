@@ -39,11 +39,8 @@ describe("Services", () => {
 });
 
 describe("Service areas", () => {
-  it("covers the 11 Greater Vancouver areas with Vancouver as HQ", () => {
-    expect(areas.map((a) => a.name)).toEqual([
-      "Vancouver", "Burnaby", "New Westminster", "Coquitlam", "Port Coquitlam",
-      "Downtown Vancouver", "Gastown", "Yaletown", "Mount Pleasant", "Metrotown", "Queensborough",
-    ]);
+  it("covers the 19 Greater Vancouver areas with Vancouver as HQ", () => {
+    expect(areas.map((a) => a.name)).toEqual(["Vancouver", "Delta", "Surrey", "Burnaby", "Langley", "Richmond", "Coquitlam", "Port Moody", "White Rock", "Maple Ridge", "Bowen Island", "Pitt Meadows", "Port Coquitlam", "New Westminster", "North Vancouver", "Tsawwassen", "Cloverdale", "Walnut Grove", "North Delta"]);
     expect(areas.filter((a) => a.hq).map((a) => a.name)).toEqual(["Vancouver"]);
   });
 

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
-import crewImg from "@/assets/about-crew.jpg";
-import lobbyImg from "@/assets/hero-lobby.jpg";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
+import lobbyImg from "@/assets/commercial-lobby-polished-concrete-floor.webp";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -9,9 +9,11 @@ import { TiltCard } from "@/components/site/TiltCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { aboutFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { serviceSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -39,18 +41,18 @@ function About() {
       <PageHero
         eyebrow="About Us"
         title={<>About Our Commercial Flooring Company in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Ironclad Commercial Floors is a Vancouver commercial flooring company specializing in installation and repair for offices, schools, clinics, retail and industrial spaces across Metro Vancouver."
+        text={pageCopy.about.body[0]!}
         image={lobbyImg}
-        imageAlt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
+        imageAlt={altFor(lobbyImg, "About Ironclad Commercial Floors, Vancouver BC")}
         crumb={[{ label: "About Us" }]}
       />
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading
               eyebrow="Our Story"
-              title={<>Floors that carry <span className="text-gradient">real weight</span></>}
-              text="Ironclad started with a crew of installers who were tired of seeing beautiful floors fail within a year because the slab underneath was never properly prepared. Today we bring that same discipline to schools, clinics, offices, retail and industrial facilities across Greater Vancouver."
+              title={pageCopy.about.installers.heading}
+              text={pageCopy.about.installers.text}
             />
             <Reveal delay={120}>
               <ul className="mt-8 space-y-4">
@@ -62,12 +64,12 @@ function About() {
           </div>
           <Reveal dir="right">
             <TiltCard className="rounded-3xl" max={6}>
-              <img src={crewImg} alt="Ironclad Commercial Floors crew installing commercial flooring in Vancouver, BC" loading="lazy" decoding="async" width={1600} height={1072} className="w-full rounded-3xl object-cover shadow-deep" />
+              <img src={crewImg} alt={altFor(crewImg)} loading="lazy" decoding="async" width={1600} height={1072} className="w-full rounded-3xl object-cover shadow-deep" />
             </TiltCard>
           </Reveal>
         </div>
       </section>
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading align="center" eyebrow="What We Stand For" title={<>Our <span className="text-gradient">values</span></>} />
           <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -85,7 +87,7 @@ function About() {
           </div>
         </div>
       </section>
-      <section className="px-6 py-24">
+      <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
           <Reveal dir="left">
             <h2 className="text-3xl font-semibold leading-[1.1] md:text-4xl">Built from the <span className="text-gradient">subfloor up</span></h2>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin, Truck, Clock, Building2 } from "lucide-react";
-import skylineImg from "@/assets/vancouver-skyline.jpg";
+import skylineImg from "@/assets/vancouver-skyline-bc.webp";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -9,9 +9,11 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { areas, business, categories, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { areasIndexFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { areaSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/service-areas/")({
   staticData: { sitemap: true },
@@ -38,13 +40,13 @@ function ServiceAreas() {
       <PageHero
         eyebrow="Service Areas"
         title={<>Commercial Flooring Across <span className="text-gradient">Metro Vancouver, BC</span></>}
-        text="Commercial flooring across Metro Vancouver, BC: from Gastown heritage buildings to Port Coquitlam industrial parks, Ironclad Commercial Floors crews work every day from our South Vancouver head office."
+        text={pageCopy.areas.body[0]!}
         image={skylineImg}
-        imageAlt="Vancouver skyline — Ironclad Commercial Floors serves commercial buildings across Metro Vancouver"
+        imageAlt={altFor(skylineImg, "Commercial flooring service areas across Metro Vancouver")}
         crumb={[{ label: "Service Areas" }]}
       />
 
-      <section className="px-6 py-28">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Where We Work"
@@ -61,7 +63,7 @@ function ServiceAreas() {
                     className="card-luxe flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-primary/50"
                   >
                     <div className="relative aspect-[16/9] overflow-hidden">
-                      <img src={a.image} alt={`Commercial flooring in ${a.name}, BC — Ironclad Commercial Floors`} loading="lazy" decoding="async" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
+                      <img src={a.image} alt={altFor(a.image, `Commercial flooring in ${a.name}, BC`)} loading="lazy" decoding="async" width={1600} height={1072} className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                       {a.hq && <span className="bg-gradient-primary absolute left-4 top-4 rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-primary-foreground">HQ</span>}
                     </div>
@@ -83,7 +85,7 @@ function ServiceAreas() {
         </div>
       </section>
 
-      <section className="bg-surface px-6 py-28">
+      <section className="bg-surface px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading

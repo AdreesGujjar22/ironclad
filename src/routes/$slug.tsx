@@ -1,9 +1,9 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { areas } from "@/lib/site";
 import { faqLd, pageHead, providerLd, serviceLd } from "@/lib/seo";
 import { areaSeo, serviceSeo } from "@/lib/seo-meta";
 import { areaFaqs, serviceFaqs } from "@/lib/seo-content";
-import { areaUrl, resolvePage, serviceUrl } from "@/lib/urls";
+import { areaSlug, areaUrl, resolvePage, retiredAreaSlugs, serviceUrl } from "@/lib/urls";
 import { ServicePage } from "@/components/pages/ServicePage";
 import { AreaPage } from "@/components/pages/AreaPage";
 
@@ -12,13 +12,15 @@ export const Route = createFileRoute("/$slug")({
   // The sitemap lists these pages explicitly (see sitemap.xml route), not this dynamic route.
   staticData: { sitemap: false },
   loader: ({ params }) => {
+    const moved = retiredAreaSlugs[params.slug];
+    if (moved) throw redirect({ to: "/$slug", params: { slug: areaSlug(moved) }, statusCode: 301 });
     const page = resolvePage(params.slug);
     if (!page) throw notFound();
     return page;
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/${params.slug}` });
+      return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/${params.slug}`, noindex: true });
     }
     if (loaderData.kind === "service") {
       const s = loaderData.service;
@@ -50,7 +52,7 @@ export const Route = createFileRoute("/$slug")({
           provider: providerLd,
           areaServed: { "@type": "Place", name: `${a.name}, BC` },
         },
-        faqLd(areaFaqs(a.slug, a.faqs)),
+        ...(areaFaqs(a.slug, a.faqs).length ? [faqLd(areaFaqs(a.slug, a.faqs))] : []),
       ],
     });
   },

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/blog/page/$page")({
     description: `Page ${loaderData} of the Ironclad Commercial Floors blogs.`,
     path: `/blog/page/${loaderData}`,
     crumbs: [{ name: "Blogs", path: "/blog" }, { name: `Page ${loaderData}`, path: `/blog/page/${loaderData}` }],
-  }) : pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/blog/page/${params.page}` }),
+  }) : pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/blog/page/${params.page}`, noindex: true }),
   component: BlogPage,
 });
 
