@@ -4,6 +4,7 @@ import epoxyImg from "@/assets/service-epoxy.jpg";
 import { categories, services, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { servicesIndexFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { PageHero } from "@/components/site/PageHero";
@@ -32,7 +33,7 @@ function ServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title={<>Commercial Flooring Services in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Ironclad Commercial Floors offers 24 commercial flooring services in Vancouver, BC: concrete and epoxy, vinyl and rubber, tile and carpet, plus installation, repair and replacement over a properly prepared substrate."
+        text={pageCopy.services.body[0]!}
         image={epoxyImg}
         imageAlt="Commercial flooring services in Vancouver, BC — epoxy floor installed by Ironclad Commercial Floors"
         crumb={[{ label: "Services" }]}

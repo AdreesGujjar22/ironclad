@@ -216,54 +216,6 @@ export const areaExtra: Record<string, Extra> = {
       { q: "Do you also install office flooring in Port Coquitlam?", a: "Yes. Many industrial clients use us for both the warehouse slab and the office carpet tile or LVT at the front of the building." },
     ],
   },
-  "downtown-vancouver": {
-    local: "Downtown Vancouver office towers, Coal Harbour hotels, Robson Street retail and Granville restaurants each have strict access rules. We work nights and weekends, book freight elevators and loading docks in advance and protect common areas as we go. Typical downtown jobs include carpet tile in tower suites, LVT in retail and hospitality, tile in lobbies and commercial flooring repair for busy property managers.",
-    faqs: [
-      { q: "Can you install flooring in a Downtown Vancouver tower suite overnight?", a: "Yes. We schedule after-hours work, follow your building's freight and noise rules and have the suite ready by morning." },
-      { q: "Do you provide a certificate of insurance for Downtown Vancouver buildings?", a: "Yes. We carry commercial liability and WorkSafeBC coverage and can supply certificates to your property manager." },
-      { q: "Do you handle flooring repair in Downtown Vancouver retail?", a: "Yes. We repair lifting vinyl, damaged tile and worn carpet in retail units, often in a single overnight visit." },
-    ],
-  },
-  gastown: {
-    local: "Gastown's brick-and-beam buildings along Water Street and Alexander Street have uneven slabs, old adhesives and historic fabric that deserves care. We prepare floors gently, level them where needed and install LVT, sheet vinyl, tile or polished concrete in creative offices, galleries, boutiques and restaurants. Metallic epoxy and polished concrete are popular for a modern look inside the heritage shell.",
-    faqs: [
-      { q: "Can you level an old Gastown floor before new flooring?", a: "Yes. We grind and apply self-levelling underlayment sized to the dips in older heritage slabs and timber floors." },
-      { q: "Do you install restaurant flooring in Gastown?", a: "Yes. We install quarry tile, urethane cement and LVT in Gastown kitchens and dining rooms, with after-hours scheduling." },
-      { q: "Do I need heritage approval for new flooring in Gastown?", a: "Interior floors often do not, though some buildings have conditions. Check with your landlord or the City of Vancouver; we can supply product details." },
-    ],
-  },
-  yaletown: {
-    local: "Yaletown's converted warehouses, Hamilton Street offices and Mainland Street restaurants combine loft-style concrete with strong design expectations. We install LVT, porcelain tile and metallic epoxy to match, and handle commercial flooring repair for hospitality and strata common areas. Concrete floors in older loft buildings often need moisture testing and levelling first.",
-    faqs: [
-      { q: "Do you install restaurant floors in Yaletown?", a: "Yes. We work around service hours, installing LVT, tile or epoxy in dining rooms and hygienic quarry or urethane cement in kitchens." },
-      { q: "Can you work with strata rules in a Yaletown building?", a: "Yes. We follow strata noise, elevator and access rules and submit insurance and product data when required." },
-      { q: "Can you polish or coat the concrete floors in a Yaletown loft office?", a: "Often yes. After testing the slab, we can grind and polish it or apply a decorative epoxy finish." },
-    ],
-  },
-  "mount-pleasant": {
-    local: "Mount Pleasant mixes craft breweries, tech studios, galleries and Main Street retail, many in older industrial buildings with sturdy slabs. Brewery and food-production rooms need chemical-resistant epoxy and sloped drains, while studios and showrooms prefer polished concrete or LVT. We handle commercial flooring installation and repair across the area, from Great Northern Way to Cambie.",
-    faqs: [
-      { q: "Do you install brewery floors in Mount Pleasant?", a: "Yes. We install epoxy and urethane cement systems that resist hot washdowns, acids and caustic cleaners, with drains and coving." },
-      { q: "Can you polish a concrete floor in a Mount Pleasant studio?", a: "Yes. Many studios here are built on solid slabs that polish well, giving a durable, low-maintenance floor." },
-      { q: "Do you do flooring repair for Main Street retailers?", a: "Yes. We repair lifting vinyl, damaged tile and worn coatings quickly, usually after the shop closes." },
-    ],
-  },
-  metrotown: {
-    local: "Metrotown is Burnaby's densest commercial district, with Metropolis, Crystal Mall, Bonsor-area retail, SkyTrain-side towers and clinics. Mall units must follow tight delivery and noise rules, so we install overnight and keep dust down. LVT, porcelain tile and carpet tile are the most common requests, along with commercial flooring repair for lifting seams and cracked tiles.",
-    faqs: [
-      { q: "Can you install flooring in a Metrotown mall unit overnight?", a: "Yes. We follow mall rules for deliveries, noise and dust and finish before opening." },
-      { q: "Do you floor medical and dental offices in Metrotown?", a: "Yes. Sheet vinyl with flash coving, LVT and rubber are typical choices for Metrotown clinics." },
-      { q: "Do you do commercial flooring installation in Metrotown condo towers?", a: "Yes. We install acoustic underlay and finish flooring in amenity rooms, lobbies and commercial podiums." },
-    ],
-  },
-  queensborough: {
-    local: "Queensborough sits on Lulu Island's eastern end, where distribution centres, fleet yards and new commercial buildings share the area with Port Royal and Boundary Road shopping. Heavy equipment makes industrial floors hard-working, so we deliver warehouse epoxy, hot-tire-resistant garage coatings and joint repair, along with commercial interiors for local offices and retail.",
-    faqs: [
-      { q: "Do you coat new slabs in Queensborough?", a: "Yes, after moisture testing and cure time. Where schedules are tight, we use moisture-tolerant primers and report readings." },
-      { q: "Can you repair damaged joints in a Queensborough warehouse?", a: "Yes. We rebuild spalled joints and fill cracks with fast-cure repair materials to return the slab to service quickly." },
-      { q: "Do you stripe forklift lanes in Queensborough warehouses?", a: "Yes. We stripe forklift lanes, parking stalls, pedestrian paths and hazard markings." },
-    ],
-  },
 };
 
 export const serviceFaqs = (slug: string, base: Faq[]) => [...base, ...(serviceExtra[slug]?.faqs ?? [])];
@@ -271,14 +223,9 @@ export const areaFaqs = (slug: string, base: Faq[]) => [...base, ...(areaExtra[s
 
 // Page-level copy for the static pages (kept unique so no page duplicates another).
 export const homeFaqs: Faq[] = [
-  { q: "Who are the commercial flooring experts in Vancouver, BC?", a: "Ironclad Commercial Floors is a Vancouver commercial flooring contractor based at 783 E 60th Ave, serving offices, schools, clinics, retail and industrial sites across Metro Vancouver." },
-  { q: "Do you handle commercial flooring installation in Vancouver?", a: "Yes. Commercial flooring installation in Vancouver is our core service: vinyl, luxury vinyl, carpet tile, rubber, tile and epoxy, installed by one crew after hours or on weekends." },
-  { q: "Do you offer commercial flooring repair in Vancouver?", a: "Yes. We repair lifting vinyl, failed seams, cracked tile, damaged carpet and worn coatings, and diagnose the cause first so the repair lasts." },
-  { q: "Do you work after hours or on weekends?", a: "Yes. Our crews run day, night and weekend shifts so your business, school or clinic can stay open while we work." },
-  { q: "Which flooring is best for my facility?", a: "It depends on traffic, chemicals, moisture, acoustics, maintenance budget and look. We walk your space and recommend the right system: epoxy, polished concrete, luxury vinyl, sheet vinyl, rubber, carpet or tile." },
-  { q: "Do you prepare the subfloor?", a: "Always. Moisture testing, grinding, patching and self-levelling are part of every proposal, because a floor is only as good as what is underneath it." },
-  { q: "Which areas of Metro Vancouver do you serve?", a: "We cover Vancouver, Downtown, Gastown, Yaletown, Mount Pleasant, Burnaby, Metrotown, New Westminster, Queensborough, Coquitlam and Port Coquitlam." },
-  { q: "Are estimates free?", a: "Yes. On-site measurements and written estimates are free, with no obligation." },
+  { q: "Can you install commercial flooring after business hours?", a: "Yes. We offer night, weekend and phased commercial flooring work to suit your schedule." },
+  { q: "Do you provide free commercial flooring estimates?", a: "Yes. We visit your site, take measurements, check the subfloor and send you an itemized quote." },
+  { q: "Which commercial flooring is best for my business?", a: "The best commercial flooring depends on foot traffic, moisture, cleaning needs and budget. We help you compare suitable options." },
 ];
 
 export const aboutFaqs: Faq[] = [
@@ -301,7 +248,7 @@ export const servicesIndexFaqs: Faq[] = [
 ];
 
 export const areasIndexFaqs: Faq[] = [
-  { q: "Which areas of Metro Vancouver do you serve?", a: "We serve Vancouver, Downtown Vancouver, Gastown, Yaletown, Mount Pleasant, Burnaby, Metrotown, New Westminster, Queensborough, Coquitlam and Port Coquitlam." },
+  { q: "Which areas of Metro Vancouver do you serve?", a: "We serve Vancouver, Delta, Surrey, Burnaby, Langley, Richmond, Coquitlam, Port Moody, White Rock, Maple Ridge, Bowen Island, Pitt Meadows, Port Coquitlam, New Westminster, North Vancouver, Tsawwassen, Cloverdale, Walnut Grove and North Delta." },
   { q: "Do you take projects outside Metro Vancouver?", a: "Yes. Call us with your site location and timeline and we will confirm whether we can take the project." },
   { q: "Is there a travel fee for commercial flooring installation in Metro Vancouver?", a: "Site visits and estimates are free across our listed service areas. Any travel allowance for distant projects is explained in your written quote." },
 ];

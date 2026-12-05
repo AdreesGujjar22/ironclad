@@ -22,6 +22,16 @@ export const areaSlug = (slug: string) => areaSlugs[slug] ?? slug;
 export const serviceUrl = (slug: string) => `/${serviceSlug(slug)}`;
 export const areaUrl = (slug: string) => `/${areaSlug(slug)}`;
 
+/** Retired area pages -> the area that now covers them (301). */
+export const retiredAreaSlugs: Record<string, string> = {
+  "commercial-flooring-contractor-downtown-vancouver": "vancouver",
+  "commercial-flooring-contractor-gastown": "vancouver",
+  "commercial-flooring-contractor-yaletown": "vancouver",
+  "commercial-flooring-contractor-mount-pleasant": "vancouver",
+  "commercial-flooring-contractor-metrotown": "burnaby",
+  "commercial-flooring-contractor-queensborough": "new-westminster",
+};
+
 /** Resolve a public URL slug to its service or area page. */
 export function resolvePage(urlSlug: string) {
   const s = services.find((x) => serviceSlugs[x.slug] === urlSlug);

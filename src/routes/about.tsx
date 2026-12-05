@@ -9,6 +9,7 @@ import { TiltCard } from "@/components/site/TiltCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { aboutFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { serviceSlug } from "@/lib/urls";
@@ -39,7 +40,7 @@ function About() {
       <PageHero
         eyebrow="About Us"
         title={<>About Our Commercial Flooring Company in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Ironclad Commercial Floors is a Vancouver commercial flooring company specializing in installation and repair for offices, schools, clinics, retail and industrial spaces across Metro Vancouver."
+        text={pageCopy.about.body[0]!}
         image={lobbyImg}
         imageAlt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
         crumb={[{ label: "About Us" }]}
@@ -49,8 +50,8 @@ function About() {
           <div>
             <SectionHeading
               eyebrow="Our Story"
-              title={<>Floors that carry <span className="text-gradient">real weight</span></>}
-              text="Ironclad started with a crew of installers who were tired of seeing beautiful floors fail within a year because the slab underneath was never properly prepared. Today we bring that same discipline to schools, clinics, offices, retail and industrial facilities across Greater Vancouver."
+              title={pageCopy.about.installers.heading}
+              text={pageCopy.about.installers.text}
             />
             <Reveal delay={120}>
               <ul className="mt-8 space-y-4">

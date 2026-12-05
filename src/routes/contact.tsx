@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { business, categories, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { GmbSection } from "@/components/site/GmbSection";
@@ -65,7 +66,7 @@ function Contact() {
       <PageHero
         eyebrow="Contact Us"
         title={<>Contact Commercial Flooring Contractors in <span className="text-gradient">Vancouver, BC</span></>}
-        text="Let's talk about your floor. Tell us about the space and the schedule, and we'll book a free site visit, test the substrate and send a clear, itemized quote for installation or repair in Vancouver."
+        text={pageCopy.contact.body[0]!}
         image={crewImg}
         imageAlt="Contact Ironclad Commercial Floors — flooring crew on site in Vancouver, BC"
         crumb={[{ label: "Contact Us" }]}

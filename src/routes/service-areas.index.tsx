@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { areas, business, categories, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
+import { pageCopy } from "@/lib/content";
 import { areasIndexFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { areaSlug } from "@/lib/urls";
@@ -38,7 +39,7 @@ function ServiceAreas() {
       <PageHero
         eyebrow="Service Areas"
         title={<>Commercial Flooring Across <span className="text-gradient">Metro Vancouver, BC</span></>}
-        text="Commercial flooring across Metro Vancouver, BC: from Gastown heritage buildings to Port Coquitlam industrial parks, Ironclad Commercial Floors crews work every day from our South Vancouver head office."
+        text={pageCopy.areas.body[0]!}
         image={skylineImg}
         imageAlt="Vancouver skyline — Ironclad Commercial Floors serves commercial buildings across Metro Vancouver"
         crumb={[{ label: "Service Areas" }]}

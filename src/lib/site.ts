@@ -39,7 +39,7 @@ export const faqs = [
   { q: "Which flooring is best for my facility?", a: "It depends on traffic, chemicals, moisture, acoustics, maintenance budget and look. We walk your space and recommend the right system — epoxy, polished concrete, luxury vinyl, sheet vinyl, rubber, carpet or tile." },
   { q: "Do you prepare the subfloor?", a: "Always. Moisture testing, grinding, patching and self-levelling are part of every proposal, because a floor is only as good as what is underneath it." },
   { q: "How quickly can you start?", a: "Most site visits are booked within a few days. Start dates depend on material lead times and your schedule — we will give you a clear timeline with your quote." },
-  { q: "Which areas do you serve?", a: "We are based in Vancouver and cover Greater Vancouver — including Downtown, Gastown, Yaletown, Mount Pleasant, Burnaby, Metrotown, New Westminster, Queensborough, Coquitlam and Port Coquitlam." },
+  { q: "Which areas do you serve?", a: "We are based in Vancouver and cover Vancouver, Delta, Surrey, Burnaby, Langley, Richmond, Coquitlam, Port Moody, White Rock, Maple Ridge, Bowen Island, Pitt Meadows, Port Coquitlam, New Westminster, North Vancouver, Tsawwassen, Cloverdale, Walnut Grove and North Delta." },
   { q: "Are estimates free?", a: "Yes. On-site measurements and written estimates are free, with no obligation." },
 ];
 
@@ -55,7 +55,7 @@ export const whyChoose = [
 export const stats = [
   { value: 24, suffix: "/7", label: "Crew availability" },
   { value: 24, suffix: "", label: "Flooring services" },
-  { value: 11, suffix: "", label: "Communities served" },
+  { value: 19, suffix: "", label: "Communities served" },
   { value: 100, suffix: "%", label: "Prepared subfloors" },
 ];
 

@@ -16,6 +16,7 @@ import { faqLd, pageHead } from "@/lib/seo";
 import { homeMeta } from "@/lib/seo-meta";
 import { homeFaqs as faqs } from "@/lib/seo-content";
 import { areaSlug, serviceSlug } from "@/lib/urls";
+import { homeSection } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -72,10 +73,10 @@ function Hero() {
             {rating !== null ? `Rated ${rating.toFixed(1)} on Google` : "Trusted across Metro Vancouver"}
           </p>
           <h1 className="text-4xl font-bold leading-[1.1] md:text-5xl lg:text-[2.6rem]">
-            Commercial Flooring Experts in <span className="text-gradient">Vancouver, BC</span>
+            Commercial Flooring Experts in <span className="text-gradient">Vancouver, BC</span> Across Metro Vancouver
           </h1>
           <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-muted-foreground">
-            Heavy-duty epoxy, vinyl, carpet and tile for offices, clinics, schools and warehouses — installed after hours, built on a properly prepared subfloor.
+            {homeSection(0).body[0]}
           </p>
           <ul className="mt-7 space-y-3">
             {trust.map(({ icon: Icon, text }) => (
@@ -115,7 +116,8 @@ function Services() {
         <Reveal className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="eyebrow mb-3">Our Services</p>
-            <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Commercial Flooring Services in Vancouver</h2>
+            <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">{homeSection(2).heading}</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{homeSection(2).body[0]}</p>
           </div>
           <Button asChild variant="glass" className="h-11 px-6">
             <Link to="/services">View all services <ArrowRight /></Link>
@@ -149,13 +151,6 @@ function Services() {
           ))}
         </div>
 
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          Replacing or fixing a floor? See our{" "}
-          <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-installation") }} className={inlineLink}>installation</Link>{" "}
-          and{" "}
-          <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-repair") }} className={inlineLink}>repair</Link>{" "}
-          services.
-        </p>
       </div>
     </section>
   );
@@ -214,14 +209,21 @@ function About() {
         />
         <Reveal>
           <p className="eyebrow mb-3">Commercial · Institutional · Industrial</p>
-          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Flooring Solutions for Any Commercial Project</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">
-            Commercial floors fail from the bottom up, so every project starts below the surface: moisture testing, grinding and levelling before a single tile, plank or base goes down. Our crews handle{" "}
-            <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-installation") }} className={inlineLink}>installation</Link>,{" "}
-            <Link to="/$slug" params={{ slug: serviceSlug("commercial-flooring-repair") }} className={inlineLink}>repair</Link> and{" "}
-            <Link to="/$slug" params={{ slug: serviceSlug("commercial-floor-replacement") }} className={inlineLink}>full replacement</Link>{" "}
-            in phases, with night and weekend schedules that keep your doors open.
-          </p>
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">{homeSection(1).heading}</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{homeSection(1).body[0]}</p>
+          {[
+            { i: 3, slug: "commercial-flooring-installation" },
+            { i: 4, slug: "commercial-flooring-repair" },
+            { i: 5, slug: "commercial-floor-replacement" },
+            { i: 6, slug: null },
+          ].map(({ i, slug }) => (
+            <div key={i} className="mt-6">
+              <h3 className="text-lg font-semibold">
+                {slug ? <Link to="/$slug" params={{ slug: serviceSlug(slug) }} className="hover:text-primary-glow">{homeSection(i).heading}</Link> : homeSection(i).heading}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{homeSection(i).body[0]}</p>
+            </div>
+          ))}
           <Button asChild variant="hero" className="mt-7 h-12 px-7">
             <Link to="/about">About Ironclad <ArrowUpRight /></Link>
           </Button>
@@ -274,7 +276,7 @@ function Faqs() {
       <div className="mx-auto max-w-3xl px-6">
         <Reveal className="text-center">
           <p className="eyebrow mb-3">FAQs</p>
-          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">{homeSection(9).heading}</h2>
         </Reveal>
         <Accordion type="single" collapsible className="mt-10 space-y-3">
           {faqs.map((f, i) => (
@@ -293,20 +295,24 @@ function Faqs() {
 
 function Areas() {
   const points = [
-    { title: "On-site consultations", text: "Free measurements and written estimates at your facility." },
-    { title: "Crews on call 24/7", text: "Day, night and weekend installs around your operating hours." },
-    { title: "Metro-wide coverage", text: `Based in Vancouver, serving ${areas.length} communities across the region.` },
+    { title: "Licensed and insured", text: "Our crews carry liability and WorkSafe BC coverage." },
+    { title: "Flexible scheduling", text: "We offer night, weekend and phased installations." },
+    { title: "Proper preparation", text: "We test and level the subfloor before installing." },
+    { title: "Clear pricing", text: "You receive an itemized quote before work begins." },
   ];
   return (
     <section className="border-y border-border bg-surface py-20">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         <Reveal>
           <p className="eyebrow mb-3">Local Service Areas</p>
-          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">Serving Metro Vancouver Businesses</h2>
-          <ul className="mt-6 space-y-4">
+          <h2 className="text-3xl font-semibold leading-[1.15] md:text-4xl">{homeSection(8).heading}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{homeSection(8).body[0]}</p>
+          <h3 className="mt-6 text-lg font-semibold">{homeSection(7).heading}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{homeSection(7).body[0]}</p>
+          <ul className="mt-4 space-y-3">
             {points.map((p) => (
               <li key={p.title} className="text-sm leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">{p.title}.</span> {p.text}
+                <span className="font-semibold text-foreground">{p.title}:</span> {p.text}
               </li>
             ))}
           </ul>
@@ -344,7 +350,8 @@ function ContactBand() {
     <section className="bg-background py-20">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <Reveal className="lg:col-span-5">
-          <h2 className="text-3xl font-bold leading-[1.15] md:text-4xl">Ready to get started? Let's talk about your project.</h2>
+          <h2 className="text-3xl font-bold leading-[1.15] md:text-4xl">{homeSection(10).heading}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{homeSection(10).body[0]}</p>
           <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
             <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Free on-site estimates</li>
             <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Day, night &amp; weekend crews</li>

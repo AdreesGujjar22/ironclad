@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { areas, getCategory, services, servicesIn, type Service } from "@/lib/site";
 import { serviceHero, serviceSeo } from "@/lib/seo-meta";
+import { serviceCopy } from "@/lib/content";
 import { areaSlug, serviceSlug, serviceUrl } from "@/lib/urls";
 import { processSteps, serviceExtra, serviceFaqs } from "@/lib/seo-content";
 import { PageHero } from "@/components/site/PageHero";
@@ -34,7 +35,7 @@ export function ServicePage({ s }: { s: Service }) {
       <section className="px-6 py-20">
         <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Overview" title={s.headline} text={s.intro} />
+            <SectionHeading eyebrow="Overview" title={s.headline} text={serviceCopy[s.slug]?.body[0] ?? s.intro} />
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {s.benefits.map((b, i) => (
                 <Reveal key={b.title} delay={i * 90}>
