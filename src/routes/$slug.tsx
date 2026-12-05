@@ -20,7 +20,7 @@ export const Route = createFileRoute("/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/${params.slug}` });
+      return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/${params.slug}`, noindex: true });
     }
     if (loaderData.kind === "service") {
       const s = loaderData.service;

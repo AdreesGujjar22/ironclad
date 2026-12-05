@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { GmbSection } from "@/components/site/GmbSection";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -89,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Commercial Flooring Vancouver | Ironclad Floors" },
       { name: "description", content: "Commercial Flooring Experts in Vancouver, BC across Metro Vancouver: epoxy, vinyl, carpet, tile, installation and repair. | IRONCLAD COMMERCIAL FLOORS" },
       { name: "author", content: "Ironclad Commercial Floors" },
-      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "robots", content: "noindex, follow" },
       { property: "og:locale", content: "en_CA" },
       { name: "theme-color", content: "#1a211e" },
       { property: "og:site_name", content: "Ironclad Commercial Floors" },
@@ -141,6 +142,7 @@ function RootComponent() {
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
       </main>
+      <GmbSection />
       <Footer />
       <FloatingContact />
       <Toaster />

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import epoxyImg from "@/assets/service-epoxy.jpg";
+import epoxyImg from "@/assets/epoxy-floor-coating-industrial-corridor.webp";
 import { categories, services, servicesIn } from "@/lib/site";
 import { faqLd, pageHead } from "@/lib/seo";
 import { pageMeta } from "@/lib/seo-meta";
@@ -13,6 +13,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { serviceSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/services/")({
   staticData: { sitemap: true },
@@ -35,7 +36,7 @@ function ServicesPage() {
         title={<>Commercial Flooring Services in <span className="text-gradient">Vancouver, BC</span></>}
         text={pageCopy.services.body[0]!}
         image={epoxyImg}
-        imageAlt="Commercial flooring services in Vancouver, BC — epoxy floor installed by Ironclad Commercial Floors"
+        imageAlt={altFor(epoxyImg, "Commercial flooring services in Vancouver, BC")}
         crumb={[{ label: "Services" }]}
       />
 

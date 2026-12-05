@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog/$slug")({
     return { post: posts[index], html, previous: posts[index + 1], next: posts[index - 1] };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/blog/${params.slug}` });
+    if (!loaderData) return pageHead({ title: "Page not found | Ironclad Commercial Floors", description: "This page could not be found.", path: `/blog/${params.slug}`, noindex: true });
     const { post } = loaderData;
     const path = `/blog/${post.slug}`;
     const img = blogImage(post);

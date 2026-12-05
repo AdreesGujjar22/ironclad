@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Clock, Layers, MapPin, Phone, ShieldCheck, Star } from "lucide-react";
-import heroImg from "@/assets/hero-lobby.jpg";
-import crewImg from "@/assets/about-crew.jpg";
-import healthImg from "@/assets/gallery-healthcare.jpg";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, Clock, Layers, MapPin, ShieldCheck, Star } from "lucide-react";
+import heroImg from "@/assets/commercial-lobby-polished-concrete-floor.webp";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
+import skylineImg from "@/assets/vancouver-skyline-bc.webp";
+import healthImg from "@/assets/healthcare-clinic-vinyl-flooring.webp";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Reveal } from "@/components/site/Reveal";
@@ -17,6 +18,7 @@ import { homeMeta } from "@/lib/seo-meta";
 import { homeFaqs as faqs } from "@/lib/seo-content";
 import { areaSlug, serviceSlug } from "@/lib/urls";
 import { homeSection } from "@/lib/content";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -43,7 +45,6 @@ function Home() {
       <Reviews />
       <Faqs />
       <Areas />
-      <ContactBand />
     </>
   );
 }
@@ -93,7 +94,7 @@ function Hero() {
         <div className="relative lg:col-span-7">
           <img
             src={heroImg}
-            alt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
+            alt={altFor(heroImg, "Commercial flooring contractor in Vancouver, BC")}
             width={1600}
             height={1072}
             fetchPriority="high"
@@ -131,7 +132,7 @@ function Services() {
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={c.image}
-                    alt={`${c.name} commercial flooring in Vancouver, BC`}
+                    alt={altFor(c.image, `${c.name} commercial flooring in Vancouver, BC`)}
                     loading="lazy"
                     decoding="async"
                     width={1600}
@@ -172,17 +173,17 @@ function Testimonial() {
               </span>
               <span className="text-left">
                 <span className="block text-sm font-semibold">{r.name}</span>
-                <span className="block text-xs text-muted-foreground">{r.role}</span>
+                <span className="block text-xs text-muted-foreground">{r.role ?? r.date}</span>
               </span>
             </figcaption>
             <Button asChild variant="glass" className="mt-8 h-11 px-6">
-              <a href={business.gmb} target="_blank" rel="noreferrer">Read more reviews <ArrowUpRight /></a>
+              <Link to="/reviews">Read all customer reviews <ArrowUpRight /></Link>
             </Button>
           </figure>
         </Reveal>
         <img
           src={healthImg}
-          alt="Healthcare flooring installed by Ironclad in a Vancouver clinic"
+          alt={altFor(healthImg, "Healthcare flooring in Vancouver, BC")}
           loading="lazy"
           decoding="async"
           width={1600}
@@ -200,7 +201,7 @@ function About() {
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
         <img
           src={crewImg}
-          alt="Ironclad Commercial Floors crew installing plank flooring in Vancouver, BC"
+          alt={altFor(crewImg)}
           loading="lazy"
           decoding="async"
           width={1600}
@@ -260,7 +261,7 @@ function Reviews() {
               <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-foreground/90">“{r.text}”</blockquote>
               <figcaption className="mt-5 border-t border-border pt-4">
                 <span className="block text-sm font-semibold">{r.name}</span>
-                <span className="block text-xs text-muted-foreground">{r.role}</span>
+                <span className="block text-xs text-muted-foreground">{r.role ?? r.date}</span>
               </figcaption>
             </figure>
           ))}
@@ -330,41 +331,15 @@ function Areas() {
             ))}
           </ul>
         </Reveal>
-        <div className="overflow-hidden rounded-2xl border border-border">
-          <iframe
-            title="Google Maps: IRONCLAD COMMERCIAL FLOORS, 783 E 60th Ave, Vancouver, BC"
-            src={business.mapEmbed}
-            className="block h-[24rem] w-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactBand() {
-  return (
-    <section className="bg-background py-20">
-      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
-        <Reveal className="lg:col-span-5">
-          <h2 className="text-3xl font-bold leading-[1.15] md:text-4xl">{homeSection(10).heading}</h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{homeSection(10).body[0]}</p>
-          <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Free on-site estimates</li>
-            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Day, night &amp; weekend crews</li>
-            <li className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> One crew, one schedule, one warranty</li>
-          </ul>
-          <a href={business.phoneHref} className="mt-7 inline-flex items-center gap-3 text-sm font-semibold hover:text-primary-glow">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40"><Phone className="h-4 w-4 text-primary" /></span>
-            {business.phone}
-          </a>
-        </Reveal>
-        <div className="card-luxe rounded-2xl p-6 md:p-8 lg:col-span-7">
-          <HeroQuoteForm variant="plain" idPrefix="cb" />
-        </div>
+        <img
+          src={skylineImg}
+          alt={altFor(skylineImg, "Commercial flooring service areas across Metro Vancouver, BC")}
+          loading="lazy"
+          decoding="async"
+          width={1600}
+          height={907}
+          className="aspect-[4/3] w-full rounded-2xl border border-border object-cover"
+        />
       </div>
     </section>
   );

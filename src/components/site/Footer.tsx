@@ -27,6 +27,7 @@ export function Footer() {
             {[
               { to: "/about", label: "About Us" },
               { to: "/service-areas", label: "Service Areas" },
+              { to: "/reviews", label: "Reviews" },
               { to: "/blog", label: "Blogs" },
               { to: "/contact", label: "Contact" },
             ].map((l) => (

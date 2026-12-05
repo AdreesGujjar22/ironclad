@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { getCategory, type Service } from "@/lib/site";
 import { serviceSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export function ServiceCard({ service }: { service: Service; index: number }) {
   return (
@@ -13,7 +14,7 @@ export function ServiceCard({ service }: { service: Service; index: number }) {
       <div className="aspect-[16/10] overflow-hidden">
         <img
           src={service.image}
-          alt={`${service.name} in a commercial building`}
+          alt={altFor(service.image, `${service.name} in Vancouver, BC`)}
           loading="lazy"
           width={1600}
           height={1072}

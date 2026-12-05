@@ -1,12 +1,12 @@
-import skylineImg from "@/assets/vancouver-skyline.jpg";
-import towncentreImg from "@/assets/area-towncentre.jpg";
-import heritageImg from "@/assets/area-heritage.jpg";
-import porcelainImg from "@/assets/service-porcelain-tile.jpg";
-import hospImg from "@/assets/gallery-hospitality.jpg";
-import retailImg from "@/assets/gallery-retail.jpg";
-import eduImg from "@/assets/gallery-education.jpg";
-import warehouseImg from "@/assets/service-warehouse.jpg";
-import crewImg from "@/assets/about-crew.jpg";
+import skylineImg from "@/assets/vancouver-skyline-bc.webp";
+import towncentreImg from "@/assets/coquitlam-town-centre-high-rise-towers.webp";
+import heritageImg from "@/assets/gastown-heritage-district-vancouver.webp";
+import porcelainImg from "@/assets/porcelain-tile-flooring-office-lobby.webp";
+import hospImg from "@/assets/restaurant-herringbone-lvp-flooring.webp";
+import retailImg from "@/assets/retail-store-porcelain-tile-flooring.webp";
+import eduImg from "@/assets/school-library-carpet-tile-flooring.webp";
+import warehouseImg from "@/assets/warehouse-epoxy-floor-coating.webp";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
 
 export type Area = {
   slug: string;

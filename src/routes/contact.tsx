@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
-import crewImg from "@/assets/about-crew.jpg";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
@@ -15,8 +15,8 @@ import { pageMeta } from "@/lib/seo-meta";
 import { pageCopy } from "@/lib/content";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
-import { GmbSection } from "@/components/site/GmbSection";
 import { buildQuoteMailto, contactSchema } from "@/lib/contact";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -68,7 +68,7 @@ function Contact() {
         title={<>Contact Commercial Flooring Contractors in <span className="text-gradient">Vancouver, BC</span></>}
         text={pageCopy.contact.body[0]!}
         image={crewImg}
-        imageAlt="Contact Ironclad Commercial Floors — flooring crew on site in Vancouver, BC"
+        imageAlt={altFor(crewImg, "Contact Ironclad Commercial Floors in Vancouver, BC")}
         crumb={[{ label: "Contact Us" }]}
       />
 
@@ -162,7 +162,6 @@ function Contact() {
           </Reveal>
         </div>
       </section>
-      <GmbSection />
       <FaqBlock faqs={contactFaqs} title={<>Contact our Vancouver flooring team: <span className="text-gradient">FAQs</span></>} tone="surface" exclude="/contact" />
     </>
   );

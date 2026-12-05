@@ -13,6 +13,7 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { LinkedText } from "@/components/site/LinkedText";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { altFor } from "@/lib/images";
 
 export function ServicePage({ s }: { s: Service }) {
   const cat = getCategory(s.category);
@@ -29,7 +30,7 @@ export function ServicePage({ s }: { s: Service }) {
         title={seo?.h1 ?? `${s.name} in Vancouver, BC`}
         text={serviceHero(s.name, s.short)}
         image={s.image}
-        imageAlt={`${s.name} in Vancouver, BC by Ironclad Commercial Floors`}
+        imageAlt={altFor(s.image, `${s.name} in Vancouver, BC by Ironclad`)}
         crumb={[{ label: "Services", to: "/services" }, { label: s.name }]}
       />
       <section className="px-6 py-20">

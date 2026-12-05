@@ -13,6 +13,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { LinkedText } from "@/components/site/LinkedText";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { altFor } from "@/lib/images";
 
 export function AreaPage({ a }: { a: Area }) {
   const featured = a.featuredServices.map(getService).filter((s): s is Service => Boolean(s));
@@ -28,7 +29,7 @@ export function AreaPage({ a }: { a: Area }) {
         title={seo?.h1 ?? `Commercial Flooring in ${a.name}, BC`}
         text={a.short}
         image={a.image}
-        imageAlt={`Commercial flooring in ${place}, BC by Ironclad Commercial Floors`}
+        imageAlt={altFor(a.image, `Commercial flooring in ${place}, BC`)}
         crumb={[{ label: "Service Areas", to: "/service-areas" }, { label: a.name }]}
       />
 
@@ -133,7 +134,7 @@ export function AreaPage({ a }: { a: Area }) {
               {nearby.map((n) => (
                 <TiltCard key={n.slug} className="group rounded-2xl" max={4}>
                   <Link to="/$slug" params={{ slug: areaSlug(n.slug) }} className="card-luxe flex items-center gap-5 overflow-hidden rounded-2xl p-3 pr-6 transition-colors hover:border-primary/50">
-                    <img src={n.image} alt={`Commercial flooring in ${n.name}, BC`} loading="lazy" decoding="async" width={160} height={110} className="h-20 w-28 rounded-xl object-cover" />
+                    <img src={n.image} alt={altFor(n.image, `Commercial flooring in ${n.name}, BC`)} loading="lazy" decoding="async" width={160} height={110} className="h-20 w-28 rounded-xl object-cover" />
                     <span className="flex-1">
                       <span className="block font-semibold transition-colors group-hover:text-primary-glow">{n.name}</span>
                       <span className="line-clamp-1 text-xs text-muted-foreground">{n.short}</span>

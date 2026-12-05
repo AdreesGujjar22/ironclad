@@ -15,6 +15,8 @@ Service area: Vancouver, Delta, Surrey, Burnaby, Langley, Richmond, Coquitlam, P
 - [Commercial Flooring Services in Vancouver, BC](https://ironclad-surface-studio.lovable.app/services): all 24 commercial flooring services
 - [Commercial Flooring Across Metro Vancouver, BC](https://ironclad-surface-studio.lovable.app/service-areas): all service areas
 - [About Our Commercial Flooring Company](https://ironclad-surface-studio.lovable.app/about): who we are and how we work
+- [Customer Reviews](https://ironclad-surface-studio.lovable.app/reviews): Google reviews of Ironclad Commercial Floors
+- [Commercial Flooring Blog](https://ironclad-surface-studio.lovable.app/blog): flooring guides and advice for Vancouver facilities
 - [Contact and Free Flooring Quote](https://ironclad-surface-studio.lovable.app/contact): request a free on-site estimate
 
 ## Concrete & Epoxy services
@@ -78,3 +80,4 @@ Service area: Vancouver, Delta, Surrey, Burnaby, Langley, Richmond, Coquitlam, P
 ## Optional
 
 - [Sitemap](https://ironclad-surface-studio.lovable.app/sitemap.xml)
+- [Full site content for LLMs](https://ironclad-surface-studio.lovable.app/llms-full.txt)

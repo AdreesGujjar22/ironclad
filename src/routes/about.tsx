@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
-import crewImg from "@/assets/about-crew.jpg";
-import lobbyImg from "@/assets/hero-lobby.jpg";
+import crewImg from "@/assets/commercial-flooring-installers-vancouver.webp";
+import lobbyImg from "@/assets/commercial-lobby-polished-concrete-floor.webp";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -13,6 +13,7 @@ import { pageCopy } from "@/lib/content";
 import { aboutFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { serviceSlug } from "@/lib/urls";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -42,7 +43,7 @@ function About() {
         title={<>About Our Commercial Flooring Company in <span className="text-gradient">Vancouver, BC</span></>}
         text={pageCopy.about.body[0]!}
         image={lobbyImg}
-        imageAlt="Commercial lobby floor installed by Ironclad Commercial Floors in Vancouver, BC"
+        imageAlt={altFor(lobbyImg, "About Ironclad Commercial Floors, Vancouver BC")}
         crumb={[{ label: "About Us" }]}
       />
       <section className="px-6 py-20">
@@ -63,7 +64,7 @@ function About() {
           </div>
           <Reveal dir="right">
             <TiltCard className="rounded-3xl" max={6}>
-              <img src={crewImg} alt="Ironclad Commercial Floors crew installing commercial flooring in Vancouver, BC" loading="lazy" decoding="async" width={1600} height={1072} className="w-full rounded-3xl object-cover shadow-deep" />
+              <img src={crewImg} alt={altFor(crewImg)} loading="lazy" decoding="async" width={1600} height={1072} className="w-full rounded-3xl object-cover shadow-deep" />
             </TiltCard>
           </Reveal>
         </div>
