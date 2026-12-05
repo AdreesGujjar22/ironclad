@@ -4,7 +4,7 @@ export { areas, getArea } from "./areas";
 export type { Area } from "./areas";
 
 /** Public site origin used for canonical, og:url, sitemap and schema. Change here when the custom domain goes live. */
-export const SITE_URL = "https://ironclad-surface-studio.lovable.app";
+export const SITE_URL = "https://ironcladcommercialfloors.ca";
 
 export const business = {
   name: "Ironclad Commercial Floors",
