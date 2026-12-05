@@ -64,14 +64,14 @@ function Hero() {
     { icon: ShieldCheck, text: "Licensed & insured" },
   ];
   return (
-    <section className="bg-[radial-gradient(ellipse_at_top_right,oklch(0.93_0.08_155),transparent_55%),linear-gradient(to_bottom,oklch(0.975_0.03_155),oklch(0.997_0.002_150))] pb-16 pt-36 md:pt-44 lg:pb-24">
+    <section className="bg-[radial-gradient(ellipse_at_top_right,oklch(0.92_0.06_255),transparent_55%),linear-gradient(to_bottom,oklch(0.97_0.025_255),oklch(0.998_0.002_262))] pb-16 pt-36 md:pt-44 lg:pb-24">
       <div className={`${wrap} grid items-center gap-8 lg:grid-cols-12`}>
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:pr-20">
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">
             <Star className="h-3.5 w-3.5 fill-current text-primary-glow" />
             {rating !== null ? `Rated ${rating.toFixed(1)} on Google` : "Trusted across Metro Vancouver"}
           </p>
-          <h1 className="text-4xl font-bold leading-[1.1] md:text-5xl">
+          <h1 className="text-4xl font-bold leading-[1.1] md:text-5xl lg:text-[2.6rem]">
             Commercial Flooring Experts in <span className="text-gradient">Vancouver, BC</span>
           </h1>
           <p className="mt-5 max-w-[26rem] text-base leading-relaxed text-muted-foreground">
@@ -99,7 +99,7 @@ function Hero() {
             decoding="async"
             className="h-[22rem] w-full rounded-2xl object-cover md:h-[30rem] lg:h-[34rem]"
           />
-          <div className="mt-6 lg:absolute lg:-left-20 lg:top-1/2 lg:mt-0 lg:w-[22rem] lg:-translate-y-1/2">
+          <div className="mt-6 lg:absolute lg:-left-16 lg:top-1/2 lg:mt-0 lg:w-[22rem] lg:-translate-y-1/2">
             <HeroQuoteForm variant="card" idPrefix="hq" />
           </div>
         </div>

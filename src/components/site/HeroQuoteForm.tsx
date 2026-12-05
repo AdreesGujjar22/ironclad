@@ -7,7 +7,7 @@ import { business, categories, servicesIn } from "@/lib/site";
 import { buildQuoteMailto, quickQuoteSchema, quickQuoteToContact } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
-const fieldCls = "h-12 rounded-full border-black/15 bg-white px-5 text-paper-foreground placeholder:text-paper-muted focus-visible:ring-emerald-600";
+const fieldCls = "h-12 rounded-full border-black/15 bg-white px-5 text-paper-foreground placeholder:text-paper-muted focus-visible:ring-blue-600";
 
 /**
  * Compact free-quote form.
@@ -17,7 +17,7 @@ const fieldCls = "h-12 rounded-full border-black/15 bg-white px-5 text-paper-for
 export function HeroQuoteForm({ variant = "card", idPrefix = "hq" }: { variant?: "card" | "plain"; idPrefix?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const card = variant === "card";
-  const labelCls = cn("mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em]", card ? "text-emerald-800" : "text-primary-glow");
+  const labelCls = cn("mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em]", card ? "text-blue-800" : "text-primary-glow");
   const noteCls = card ? "text-paper-muted" : "text-muted-foreground";
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -49,7 +49,7 @@ export function HeroQuoteForm({ variant = "card", idPrefix = "hq" }: { variant?:
     >
       {card && (
         <h2 id={id("title")} className="text-xl font-bold text-paper-foreground">
-          Reach out for a <span className="text-emerald-700">free quote!</span>
+          Reach out for a <span className="text-blue-700">free quote!</span>
         </h2>
       )}
       <div className={cn("grid gap-4", card ? "mt-5" : "sm:grid-cols-2")}>
@@ -74,7 +74,7 @@ export function HeroQuoteForm({ variant = "card", idPrefix = "hq" }: { variant?:
             id={id("service")}
             name="service"
             defaultValue=""
-            className="h-12 w-full cursor-pointer rounded-full border border-black/15 bg-white px-5 text-sm text-paper-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-600"
+            className="h-12 w-full cursor-pointer rounded-full border border-black/15 bg-white px-5 text-sm text-paper-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-600"
           >
             <option value="" disabled>Select service type</option>
             {categories.map((c) => (
