@@ -31,7 +31,7 @@ export function Header() {
   return (
     <>
       <div className="fixed inset-x-0 top-0 z-50">
-        <div className="bg-primary px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground">
+        <div className="bg-gradient-primary px-6 py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground">
           Give us a call · <a href={business.phoneHref} className="underline-offset-4 hover:underline">{business.phone}</a>
         </div>
       <header className="border-b border-border bg-background/95 backdrop-blur">
