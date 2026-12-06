@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { areas, business, categories } from "@/lib/site";
 import { areaSlug } from "@/lib/urls";
+import metroLogo from "@/assets/metro-valley-digital-logo.png";
 
 const linkCls = "text-white/70 transition-colors hover:text-primary";
 const headCls = "mb-4 text-xs font-bold uppercase tracking-[0.16em] text-primary";
@@ -59,6 +60,18 @@ export function Footer() {
 
       <div className="border-t border-white/15">
         <p className="mx-auto max-w-7xl px-6 py-5 text-xs text-white/60">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
+      </div>
+      <div className="border-t border-white/10 bg-black/25">
+        <a
+          href="http://metrovalleydigital.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-auto flex w-fit items-center justify-center gap-3 px-6 py-4 text-sm text-white/80 transition-colors hover:text-white"
+        >
+          <span>Powered by</span>
+          <img src={metroLogo} alt="Metro Valley Digital logo" width={180} height={228} loading="lazy" decoding="async" className="h-8 w-auto" />
+          <span>Metro Valley Digital</span>
+        </a>
       </div>
     </footer>
   );

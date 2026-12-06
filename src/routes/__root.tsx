@@ -15,6 +15,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { GmbSection } from "@/components/site/GmbSection";
 import { FloatingContact } from "@/components/site/FloatingContact";
+import { GoogleReviewsBadge } from "@/components/site/GoogleReviewsBadge";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { localBusinessLd } from "@/lib/seo";
@@ -105,6 +106,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
     scripts: [
+      { src: "https://www.googletagmanager.com/gtag/js?id=G-QR473KCPKV", async: true },
+      {
+        children:
+          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-QR473KCPKV');",
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify(localBusinessLd()),
@@ -145,6 +151,7 @@ function RootComponent() {
       <GmbSection />
       <Footer />
       <FloatingContact />
+      <GoogleReviewsBadge />
       <Toaster />
     </QueryClientProvider>
   );
