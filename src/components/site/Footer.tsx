@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { areas, business, categories } from "@/lib/site";
 import { areaSlug } from "@/lib/urls";
-import metroLogo from "@/assets/metro-valley-digital-logo.png";
+import metroLogo from "@/assets/metro-valley-digital-logo.webp";
 
 const linkCls = "text-white/70 transition-colors hover:text-primary";
 const headCls = "mb-4 text-xs font-bold uppercase tracking-[0.16em] text-primary";
