@@ -16,6 +16,7 @@ import { pageCopy } from "@/lib/content";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { contactSchema, sendInquiry } from "@/lib/contact";
+import { altFor } from "@/lib/images";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
