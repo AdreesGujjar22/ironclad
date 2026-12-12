@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { business, SITE_URL } from "@/lib/site";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),
@@ -21,22 +22,38 @@ export const quickQuoteSchema = z.object({
 
 export type QuickQuoteInput = z.infer<typeof quickQuoteSchema>;
 
-export function quickQuoteToContact(d: QuickQuoteInput): ContactInput {
-  return { ...d, company: "", message: `Free quote request for ${d.service}. Please call me back to book a site visit.` };
-}
+export async function sendInquiry(formName: string, data: ContactInput | QuickQuoteInput) {
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  if (!serviceId || !templateId || !publicKey) throw new Error("EmailJS is not configured");
 
-export function buildQuoteMailto(to: string, d: ContactInput) {
-  const subject = `Quote request — ${d.company || d.name}`;
-  const body = [
-    `Name: ${d.name}`,
-    d.company ? `Company: ${d.company}` : null,
-    `Email: ${d.email}`,
-    d.phone ? `Phone: ${d.phone}` : null,
-    d.service ? `Service: ${d.service}` : null,
-    "",
-    d.message,
-  ]
-    .filter((l) => l !== null)
-    .join("\n");
-  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const fields = [
+    { label: "Name", value: data.name },
+    ...("company" in data && data.company ? [{ label: "Company", value: data.company }] : []),
+    { label: "Email", value: data.email },
+    ...(data.phone ? [{ label: "Phone", value: data.phone }] : []),
+    { label: "Service", value: data.service || "Not sure yet" },
+    ...("message" in data ? [{ label: "About your project", value: data.message }] : []),
+  ];
+
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: {
+        website_name: business.name,
+        website_domain: new URL(SITE_URL).hostname,
+        website_logo: new URL("/ironclad-logo.png", SITE_URL).href,
+        form_name: formName,
+        fields,
+        submitted_at: new Date().toISOString(),
+        reply_to: data.email,
+      },
+    }),
+  });
+  if (!response.ok) throw new Error("EmailJS submission failed");
 }

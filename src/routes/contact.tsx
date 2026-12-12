@@ -15,8 +15,7 @@ import { pageMeta } from "@/lib/seo-meta";
 import { pageCopy } from "@/lib/content";
 import { contactFaqs } from "@/lib/seo-content";
 import { FaqBlock } from "@/components/site/FaqBlock";
-import { buildQuoteMailto, contactSchema } from "@/lib/contact";
-import { altFor } from "@/lib/images";
+import { contactSchema, sendInquiry } from "@/lib/contact";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -42,10 +41,12 @@ const fieldCls = "h-12 rounded-xl border-black/15 bg-white text-paper-foreground
 
 function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     const parsed = contactSchema.safeParse(data);
     if (!parsed.success) {
       const next: Record<string, string> = {};
@@ -57,8 +58,16 @@ function Contact() {
       return;
     }
     setErrors({});
-    window.location.href = buildQuoteMailto(business.email, parsed.data);
-    toast.success("Opening your email app with the request filled in.");
+    setSending(true);
+    try {
+      await sendInquiry("Contact", parsed.data);
+      form.reset();
+      toast.success("Request sent successfully.");
+    } catch {
+      toast.error("Could not send your request. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -108,7 +117,7 @@ function Contact() {
           </div>
 
           <Reveal dir="right" className="lg:col-span-7">
-            <form onSubmit={onSubmit} noValidate className="card-paper rounded-2xl p-8 md:p-10">
+            <form method="post" onSubmit={onSubmit} noValidate className="card-paper rounded-2xl p-8 md:p-10">
               <p className="eyebrow">Request a free estimate</p>
               <h2 className="mt-4 text-2xl font-semibold md:text-3xl">Project details</h2>
               <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -153,8 +162,8 @@ function Contact() {
                 </Field>
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button type="submit" variant="hero" size="xl">
-                  Send Request <ArrowUpRight />
+                <Button type="submit" variant="hero" size="xl" disabled={sending}>
+                  {sending ? "Sending..." : "Send Request"} <ArrowUpRight />
                 </Button>
                 <p className="text-xs text-muted-foreground">Prefer to talk? Call {business.phone}.</p>
               </div>
